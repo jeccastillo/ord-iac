@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "S-12",
+ "role": "research_admin",
+ "url": "/admin/users and /admin/activity",
+ "mockup": "image21",
+ "expected": "Users + activity log matches mockup 5.2, a11y on both pages, fonts / FOUND: S-12.png is /admin/users, S-12-activity.png is /admin/activity",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/S-12.png"
+}

@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "S-09",
+ "role": "reviewer",
+ "url": "/reviewer",
+ "mockup": "image11",
+ "expected": "Reviewer dashboard matches mockup 3.2 with the walk assignment, a11y, fonts / FOUND: reviewer notification badge: 1 (fresh seed baseline 0)",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/S-09.png"
+}

@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "F-07",
+ "role": "author",
+ "url": "/author/manuscripts/create?draft=",
+ "mockup": "-",
+ "expected": "submit the resumed draft with valid files: /author lists the walk title once with status submitted",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-07.png"
+}

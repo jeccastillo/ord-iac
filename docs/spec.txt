@@ -1,0 +1,190 @@
+
+ORD Research Portal
+Development package: requirements, flowcharts and UI design
+Everything the development team needs is in this one file. Sections 1–6 are the written requirements; sections 7–8 are the visuals. All names and numbers in the screens are fictional sample data.
+
+Contents
+1. Overview
+2. User roles
+3. Workflows
+4. Features and technical requirements
+5. Main data entities
+6. Suggested build phases
+7. Flowcharts
+8. UI design (19 screens)
+1. Overview
+We are building one website for iACADEMY's Office of Research & Development (ORD): a public site plus a logged-in portal with two tracks.
+Article track: journal submission, double-blind peer review, decision, revision, copyediting and publication.
+Project track: research proposals, eligibility check, technical and ethics review in parallel, funding decision, milestones and grant tranches.
+Shared: one login, one user database, one notification system. First release is desktop-first.
+Public site menus (from ORD's plan): About Us (office info, vision, team, research playbook) · Research Activities & Initiatives · Research & Publications (journal access, Book of Abstracts, archive) · Research Article Submission (guidelines for authors) · Research Project Submission.
+2. User roles
+One account can hold several roles and switch between them in the sidebar. Reviewers and evaluators only see items assigned to them.
+Role
+Track
+Main job
+Public visitor
+—
+Browse news, archive and published articles
+Author
+Article
+Submit manuscript, track status, upload revisions
+Editor-in-Chief (EIC)
+Article
+Desk review, assign reviewers, decide, publish
+Reviewer
+Article
+Review the anonymized manuscript with a rubric
+Language editor
+Article
+Copyedit accepted manuscripts
+Principal Investigator (PI)
+Project
+Submit proposal, log milestones, request budget changes
+Research Office Admin
+Project
+Eligibility check, assign panels, manage calls, release tranches, manage users
+Technical / Ethics evaluator
+Project
+Score the blinded proposal; ethics uploads the clearance
+Research Director
+Project
+Issue the Notice of Decision (auto PDF letter)
+3. Workflows
+Every status change is logged and notifies whoever must act next. The full flowcharts are in section 9.
+Article track (7 steps)
+Account – SSO (iACADEMY Google/Microsoft) or email sign-up with verification; backup personal email.
+Submission – two .docx files (with and without author names) plus title, abstract, keywords, subject area, co-authors.
+Desk review – EIC sends to peer review, returns for formatting (back to step 2), or desk-rejects (archived).
+Peer review – EIC assigns reviewers by expertise. Reviewers see only the anonymized file and submit a 1–5 rubric, comments for authors, confidential comments for the EIC, and a recommendation.
+Decision – Accept, Minor/Major revisions, or Reject (archived with feedback). Author gets email + portal alert.
+Final validation – author uploads revision + Response to Reviewers matrix; EIC and language editor copyedit.
+Publication – assigned to a volume/issue, published to the archive; authors and reviewers get a thank-you notice.
+Project track (5 steps)
+Account – same login; researcher profile with ORCID, track record, conflict-of-interest declarations.
+Proposal – PI applies to an open call: title, track, duration (months), requested budget, full proposal file.
+Admin assessment – eligibility, budget cap, complete documents, plagiarism score; pass, return for modification, or ineligible.
+Technical & ethics review – both panels in parallel on a blinded proposal; ethics uploads a signed clearance.
+Funding decision – Director issues Approved, Approved subject to revisions, or Disapproved; system generates a PDF letter. Approved projects log milestones and receive tranches.
+Status values
+Track
+Statuses
+Article
+Draft · Submitted · Under desk review · Returned for formatting · Desk rejected · Awaiting reviewers · Under review · Accepted · Minor revisions · Major revisions · Rejected · Revision submitted · Copyediting · Ready for publication · Published · Withdrawn
+Project
+Draft · Submitted · Under admin review · Returned for modification · Ineligible · Under evaluation (technical / ethics) · Approved for funding · Approved subject to revisions · Disapproved · Ongoing · Completed
+
+Comment visibility
+Every note carries one visibility value and the server must filter by it: Everyone on the item · Reviewers only · Confidential to the decision-maker (EIC or Research Director) · Internal staff.
+4. Features and technical requirements
+Area
+Requirement
+Login
+Google + Microsoft SSO limited to iACADEMY accounts; email/password for external users; backup personal email per account
+Roles
+Many roles per user; role switcher; access scoped per assignment
+Files
+Versioned uploads (.docx, .pdf). Reviewers and evaluators open only the anonymized or blinded file; the file with author names is EIC-only
+Notifications
+Email + in-portal alert on every status change; reminders for due and overdue reviews; editable email templates
+Documents
+Auto-generated PDF decision letter (project track)
+Tracking
+Stage tracker on every item; status history; activity log of every user action
+Metrics
+Reviewer/EIC: assigned, completed, average turnaround, active. Admin: proposals, approvals, amounts requested and approved
+Public CMS
+ORD staff edit news, activities, team, guidelines, issues and Book of Abstracts without a developer
+Security
+Server-side checks on comment visibility and file access; audit log; HTTPS
+Devices
+Desktop first; public pages should still work on mobile
+5. Main data entities
+Group
+Entities
+People
+users, roles, user_roles, expertise tags, conflicts of interest
+Article track
+manuscripts, manuscript_authors, volumes, issues
+Project track
+calls_for_proposals, projects, project_members, ethics_clearances, milestones, tranches
+Shared review
+review_assignments, reviews, decisions, files (versioned), comments (with visibility)
+System
+status_history, notifications, email_templates, activity_logs, CMS content
+
+Shared tables link to either track through a submission type + ID pair. Reviewer metrics are computed from review_assignments (store accepted_at and completed_at).
+6. Suggested build phases
+Foundation + public site – login, roles, file storage, notifications, activity log, CMS pages.
+Article track – submission through decision and revision; reviewer database and metrics.
+Publication – copyediting, volumes/issues, archive and article pages.
+Project track – calls, proposals, admin review, parallel panels, Director decision + PDF letter.
+Post-award – milestones, tranches, funding reports.
+Optional later: author–reviewer discussion thread, plagiarism-tool integration, ORCID sync, mobile layouts for the portal.
+
+7. Flowcharts
+
+Article submission: every role, decision and loop, from first visit to publication
+
+
+Project submission: technical and ethics evaluation run in parallel before the Director's decision
+
+8. UI design (19 screens)
+Fonts: Plus Jakarta Sans for the interface, a serif for article titles. Screens 1.x are public; 2.x–5.x are the logged-in portal, one per role.
+
+1.1 Home
+
+
+1.2 Journal archive
+
+
+1.3 Article page
+
+
+1.4 Log in
+
+
+2.1 Author dashboard
+
+
+2.2 Submit manuscript
+
+
+2.3 Decision + revision
+
+
+3.1 EIC desk review
+
+
+3.2 Reviewer dashboard
+
+
+3.3 Review form
+
+
+3.4 EIC decision
+
+
+3.5 Copyediting + publish
+
+
+4.1 PI dashboard
+
+
+4.2 Submit proposal
+
+
+4.3 Admin desk review
+
+
+4.4 Technical + ethics evaluation
+
+
+4.5 Director decision
+
+
+5.1 Research Office dashboard
+
+
+5.2 Users + activity log
+

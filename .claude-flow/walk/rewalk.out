@@ -1,0 +1,34 @@
+S-04 passed - 
+F-01 passed - inline error: The provided credentials do not match our records. ; throttle message after attempt 6: Too many login attempts. Please try again in 51 seconds.
+F-02 passed - 
+S-05 passed - 
+F-03 passed - 
+S-06 passed - extra shots S-06-step1.png, S-06-step2.png; S-06.png is step 3
+F-04 passed - 
+F-05 passed - 
+F-06 passed - error: The file anonymized field must be a file of type: pdf, docx.
+F-07 passed - 
+F-08 failed UI/UX status is "Submitted" 10 s after the decision
+F-09 passed - assigned list: ["Reviewer Demo Due Jan 8, 2027 Assigned"]
+F-10 passed - badges: ["Visible to: Everyone on this item","Visible to: Reviewers only","Visible to: Confidential to decision-maker","Visible to: Internal staff"]
+S-08 passed - 
+S-09 passed - reviewer notification badge: 1 (fresh seed baseline 0)
+S-10 passed - 
+file:///C:/xampp8/htdocs/ord-portal/.claude-flow/walk/lib.mjs:20
+            if (d.id) { const p = this.pending.get(d.id); if (p) { this.pending.delete(d.id); d.error ? p.rej(new Error(d.error.message)) : p.res(d.result); } }
+                                                                                                              ^
+
+Error: No dialog is showing
+    at Page.ws.onmessage (file:///C:/xampp8/htdocs/ord-portal/.claude-flow/walk/lib.mjs:20:111)
+    at [nodejs.internal.kHybridDispatch] (node:internal/event_target:869:20)
+    at WebSocket.dispatchEvent (node:internal/event_target:810:26)
+    at fireEvent (node:internal/deps/undici/undici:14527:14)
+    at #onMessage (node:internal/deps/undici/undici:15867:9)
+    at Object.onMessage (node:internal/deps/undici/undici:15574:76)
+    at websocketMessageReceived (node:internal/deps/undici/undici:14531:15)
+    at node:internal/deps/undici/undici:15276:21
+    at node:internal/deps/undici/undici:15047:11
+    at afterWrite (node:internal/streams/writable:712:5)
+
+Node.js v24.22.3
+EXIT 1

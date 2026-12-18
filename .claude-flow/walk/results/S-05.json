@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "S-05",
+ "role": "author",
+ "url": "/author",
+ "mockup": "image7",
+ "expected": "Author dashboard matches mockup 2.1 (stat cards, tracker, action strip, My submissions with ID/reference), a11y, fonts",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/S-05.png"
+}

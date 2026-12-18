@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "S-03",
+ "role": "guest",
+ "url": "/archive to a populated demo article",
+ "mockup": "image5",
+ "expected": "Populated article, author affiliation and related items at 1440 and 390",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/S-03.png"
+}

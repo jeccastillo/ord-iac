@@ -1,0 +1,10 @@
+{
+ "S-04":{"unverified":true,"add":"Compared with image6: SSO buttons are absent under the unconfigured local server as expected; keyboard-only traversal was not verified because the harness forces focus states instead of using Tab."},
+ "S-05":{"fail":"UI/UX","add":"Compared with image7: sidebar is missing My submissions and Profile navigation and the navigation icons; keyboard-only traversal was not verified."},
+ "S-06":{"unverified":true,"add":"Compared all three captured wizard panels with image8: step 2 has the two-column details/files arrangement; keyboard-only traversal was not verified on each panel."},
+ "S-07":{"fail":"UI/UX","add":"Compared with image9: reviewer and editor comments are separate stacked cards rather than the Reviewer 1, Reviewer 2 and Editor comments tabs; the decision letter is waived. Keyboard-only traversal was not verified."},
+ "S-08":{"fail":"UI/UX","add":"Compared with image10: comment visibility uses a select instead of the segmented control; sidebar navigation icons and Decisions and Reviewer database entries are absent. Keyboard-only traversal was not verified."},
+ "S-09":{"fail":"UI/UX","add":"Compared with image11: the invitation card with Accept and Decline is absent, and only two of four metrics are present (average turnaround and active assignments absent). Keyboard-only traversal was not verified."},
+ "S-10":{"fail":"UI/UX","add":"Compared with image12: Request extension and Last saved are absent. Keyboard-only traversal was not verified."},
+ "S-11":{"fail":"UI/UX","add":"Compared with image13: review feedback is shown as stacked blocks rather than Comments for authors, Confidential to you and History tabs; the decision area is embedded in the desk layout. Keyboard-only traversal was not verified."}
+}

@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "F-03",
+ "role": "author",
+ "url": "/author/manuscripts/create",
+ "mockup": "-",
+ "expected": "Continue on empty step 1 keeps wizard-step-1, wizard-step-2 absent, validation bubble on Title",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-03.png"
+}

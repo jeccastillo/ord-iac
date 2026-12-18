@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "F-06",
+ "role": "author",
+ "url": "/author/manuscripts/create?draft=",
+ "mockup": "-",
+ "expected": "invalid file 1 (not-a-docx.docx) + valid file 2: submit on step 3 returns to wizard-step-2 with the file_anonymized error / FOUND: error: The file anonymized field must be a file of type: pdf, docx.",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-06.png"
+}

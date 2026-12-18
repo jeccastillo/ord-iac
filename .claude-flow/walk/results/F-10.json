@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "F-10",
+ "role": "eic",
+ "url": "/eic/manuscripts/23",
+ "mockup": "-",
+ "expected": "EIC posts four comments (VIS-everyone/reviewers/confidential/staff); select lists the four options in order; thread shows four badges / FOUND: comment rows: [\"Eic Demo\\nDec 18, 2026, 6:05 PM\\nVisible to: Everyone on this item\\n\\nVIS-everyone\",\"Eic Demo\\nDec 18, 2026, 6:05 PM\\nVisible to: Reviewers only\\n\\nVIS-reviewers\",\"Eic Demo\\nDec 18, 2026, 6:05 PM\\nVisible to: Confidential to decision-maker\\n\\nVIS-confidential\",\"Eic Demo\\nDec 18, 2026, 6:05 PM\\nVisible to: Internal staff\\n\\nVIS-staff\"]",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-10.png"
+}

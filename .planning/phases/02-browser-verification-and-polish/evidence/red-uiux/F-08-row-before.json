@@ -1,0 +1,11 @@
+{
+ "id": "F-08",
+ "role": "eic",
+ "url": "/eic/manuscripts/17",
+ "mockup": "-",
+ "expected": "EIC desk decision send_to_review on the walk manuscript: status awaiting_reviewers / FOUND: status is \"Submitted\" 10 s after the decision / REAL PRODUCT BUG: after \"Send to peer review\" the desk status badge still reads \"Submitted\" 10 s later although the server state changed (F-09 could assign a reviewer, which needs awaiting_reviewers). Cause (code): Eic/Desk.vue copies props once (const m = props.manuscript) so Inertia prop updates after a POST never reach the page; Author/Manuscript.vue has the same pattern (see F-15). Same cause as the unexplained 1.2 s delay in 02-06 F-16..F-18.",
+ "result": "failed",
+ "console": "none",
+ "owner": "UI/UX",
+ "screenshot": "screens/F-08.png"
+}

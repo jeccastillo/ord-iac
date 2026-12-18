@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "F-04",
+ "role": "author",
+ "url": "/author/manuscripts/create",
+ "mockup": "-",
+ "expected": "Save draft on step 1 with title and Article type: flash Draft saved, URL has ?draft=id, /author shows draft row with Resume",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-04.png"
+}

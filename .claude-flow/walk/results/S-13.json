@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "S-13",
+ "role": "eic",
+ "url": "/eic",
+ "mockup": "-",
+ "expected": "EIC queue: metrics, table with captions, one h1, landmarks, focus rings, fonts",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/S-13.png"
+}

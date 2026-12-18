@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "F-19",
+ "role": "guest",
+ "url": "/register",
+ "mockup": "-",
+ "expected": "register walker-r1@external.test with a backup email: lands on the verify-email notice",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-19.png"
+}

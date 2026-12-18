@@ -1,0 +1,11 @@
+{
+ "id": "F-13",
+ "role": "eic",
+ "url": "/eic/manuscripts/17",
+ "mockup": "-",
+ "expected": "EIC decides major_revisions with comments: status major_revisions; author bell count rises (checked at author login) / FOUND: status is \"Under review\" 10 s after the decision / Chain invalid (no review, see F-11) and the same stale-status display bug as F-08 (badge still \"Under review\" 10 s after Release decision; the author did receive the decision, see S-07 badge 5).",
+ "result": "failed",
+ "console": "none",
+ "owner": "UI/UX",
+ "screenshot": "screens/F-13.png"
+}

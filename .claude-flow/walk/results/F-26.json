@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "F-26",
+ "role": "research_admin",
+ "url": "/role/switch",
+ "mockup": "-",
+ "expected": "role switch as research_admin (also reviewer): active role label and dashboard change, switching back works / FOUND: label Research Office Admin; options [\"research_admin:Research Office Admin\",\"reviewer:Reviewer\"]; after switch: label Reviewer, url /reviewer, h1 \"Reviewer dashboard\"; nav: Dashboard,Notifications; after switching back: Research Office Admin",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-26.png"
+}

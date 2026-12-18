@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "S-17",
+ "role": "walker (unverified)",
+ "url": "/email/verify",
+ "mockup": "-",
+ "expected": "Verify email notice: heading, resend control, logout, landmarks, focus rings, fonts",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/S-17.png"
+}

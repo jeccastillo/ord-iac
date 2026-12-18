@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "S-01",
+ "role": "guest",
+ "url": "/",
+ "mockup": "image3",
+ "expected": "Public page mockup and accessibility at 1440 and 390",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/S-01.png"
+}

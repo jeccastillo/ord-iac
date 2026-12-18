@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "F-05",
+ "role": "author",
+ "url": "/author",
+ "mockup": "-",
+ "expected": "Resume from /author opens wizard with title and article type filled in",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-05.png"
+}

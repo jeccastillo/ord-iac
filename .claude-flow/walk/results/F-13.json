@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "F-13",
+ "role": "eic",
+ "url": "/eic/manuscripts/23",
+ "mockup": "-",
+ "expected": "EIC decides major_revisions with comments: status major_revisions; author bell count rises (checked at author login)",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-13.png"
+}

@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "F-12",
+ "role": "reviewer",
+ "url": "/reviewer/assignments/1",
+ "mockup": "-",
+ "expected": "reviewer view shows VIS-everyone and VIS-reviewers; not VIS-confidential or VIS-staff; no author name or affiliation anywhere (text and page data)",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-12.png"
+}

@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "F-08",
+ "role": "eic",
+ "url": "/eic/manuscripts/23",
+ "mockup": "-",
+ "expected": "EIC desk decision send_to_review on the walk manuscript: status awaiting_reviewers",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-08.png"
+}

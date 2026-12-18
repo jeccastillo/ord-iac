@@ -1,0 +1,38 @@
+{
+ "S-08": {
+  "add": "MOCKUP/UI: comment timestamps render as raw ISO strings (\"2026-12-18T09:26:43.000000Z\") in CommentThread (same on reviewer and author pages); format with fmtDate.",
+  "fail": "UI/UX"
+ },
+ "F-08": {
+  "add": "REAL PRODUCT BUG: after \"Send to peer review\" the desk status badge still reads \"Submitted\" 10 s later although the server state changed (F-09 could assign a reviewer, which needs awaiting_reviewers). Cause (code): Eic/Desk.vue copies props once (const m = props.manuscript) so Inertia prop updates after a POST never reach the page; Author/Manuscript.vue has the same pattern (see F-15). Same cause as the unexplained 1.2 s delay in 02-06 F-16..F-18.",
+  "fail": "UI/UX"
+ },
+ "F-11": {
+  "add": "WALK INVALID (harness, not product): the CDP dialog handler produced a second suppressed confirm and no submit, the review was NOT submitted; a later diagnostic probe then submitted a review without the CONFIDENTIAL-MARKER after the decision, so the review state of this run is unusable. Needs a reseed and a full re-walk (script now stubs window.confirm). Direct test with a stubbed confirm showed the page itself works (one confirm, POST /reviewer/assignments/1, then shows submitted).",
+  "fail": "UI/UX"
+ },
+ "F-12": {
+  "add": "INVALID CHAIN: the automated checks passed on real data (VIS-everyone and VIS-reviewers shown; VIS-confidential and VIS-staff and author identity absent from page text and page data) but the review was never submitted in this run (see F-11), so this row cannot be accepted yet; no leak was observed.",
+  "fail": "UI/UX"
+ },
+ "S-11": {
+  "add": "INVALID CHAIN: no review existed (F-11), so the reviews score table could not be shown; the decision panel (radios, revision-deadline field, Release decision) was present.",
+  "fail": "UI/UX"
+ },
+ "F-13": {
+  "add": "Chain invalid (no review, see F-11) and the same stale-status display bug as F-08 (badge still \"Under review\" 10 s after Release decision; the author did receive the decision, see S-07 badge 5).",
+  "fail": "UI/UX"
+ },
+ "S-07": {
+  "add": "INVALID CHAIN: decision was released without a submitted review, so the Reviewer feedback section could not appear; page itself loaded clean (author bell badge 5).",
+  "fail": "UI/UX"
+ },
+ "F-14": {
+  "add": "INVALID CHAIN: VIS-everyone present and VIS-reviewers/VIS-confidential/VIS-staff absent from author pages (text and data) on real data, but CONFIDENTIAL-MARKER was never entered (review not submitted), so that part of the leak check is vacuous in this run; no leak observed.",
+  "fail": "UI/UX"
+ },
+ "F-15": {
+  "add": "Chain invalid (see F-11). The revision form appeared and the upload was submitted, but the status badge stayed \"Major revisions\" (stale props, same cause as F-08 in Author/Manuscript.vue).",
+  "fail": "UI/UX"
+ }
+}

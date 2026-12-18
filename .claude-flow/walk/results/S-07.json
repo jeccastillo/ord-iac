@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "S-07",
+ "role": "author",
+ "url": "/author/manuscripts/23",
+ "mockup": "image9",
+ "expected": "Author decision + revision page matches mockup 2.3 (banner with deadline, tracker, reviewer comments, upload card, history), a11y, fonts / FOUND: author notification badge: 5",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/S-07.png"
+}

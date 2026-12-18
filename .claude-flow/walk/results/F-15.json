@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "F-15",
+ "role": "author",
+ "url": "/author/manuscripts/23",
+ "mockup": "-",
+ "expected": "author uploads revision and response matrix: status revision_submitted",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-15.png"
+}

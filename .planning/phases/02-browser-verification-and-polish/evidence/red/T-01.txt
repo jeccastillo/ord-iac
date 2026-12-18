@@ -1,0 +1,30 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.2.12
+Configuration: C:\xampp8\htdocs\ord-portal\phpunit.xml
+
+..F..                                                               5 / 5 (100%)
+
+Time: 00:00.826, Memory: 54.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\Security\CommentFlowVisibilityTest::test_reviewer_sees_permitted_comments_without_restricted_comments
+Failed asserting that '<!DOCTYPE html>\n
+<html lang="en">\n
+<head>\n
+    <meta charset="utf-8">\n
+    <meta name="viewport" content="width=device-width, initial-scale=1">\n
+    <title inertia>Laravel</title>\n
+    <link rel="preload" as="style" href="http://localhost/build/assets/app-C6fQARfy.css" /><link rel="modulepreload" as="script" href="http://localhost/build/assets/app-chNfIQfo.js" /><link rel="stylesheet" href="http://localhost/build/assets/app-C6fQARfy.css" /><script type="module" src="http://localhost/build/assets/app-chNfIQfo.js"></script>    </head>\n
+<body>\n
+    <script data-page="app" type="application/json">{"component":"Reviewer\/Review","props":{"errors":{},"auth":{"user":{"id":3,"name":"Jailyn Toy","email":"cartwright.rusty@example.com"},"roles":["reviewer"],"activeRole":"reviewer"},"unreadNotifications":1,"flash":{"success":null,"error":null},"assignment":{"id":1,"due_at":null,"status":"completed","review":{"scores":{"originality":4,"methodology":4,"clarity":4,"literature":4},"comments_to_authors":"Author feedback","comments_confidential":"CONFIDENTIAL-MARKER","recommendation":"major_revisions"}},"manuscript":{"title":"Quibusdam saepe eum blanditiis et ut sit.","abstract":"Eius eius nostrum in sit aliquam ratione aperiam. Et qui sed provident autem dolores recusandae non.","anonymized_file_url":null}},"url":"\/reviewer\/assignments\/1","version":"32233a20a9fe65ad2ded14ef25d1bddc","sharedProps":["errors","auth","unreadNotifications","flash"]}</script><div id="app"></div></body>\n
+</html>\n
+' [ASCII](length: 1491) contains "VIS-everyone" [ASCII](length: 12).
+
+C:\xampp8\htdocs\ord-portal\vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:45
+C:\xampp8\htdocs\ord-portal\vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:710
+C:\xampp8\htdocs\ord-portal\tests\Feature\Security\CommentFlowVisibilityTest.php:62
+
+FAILURES!
+Tests: 5, Assertions: 96, Failures: 1.

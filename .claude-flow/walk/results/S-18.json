@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "S-18",
+ "role": "guest",
+ "url": "/pages/about-us",
+ "mockup": "-",
+ "expected": "CMS page: heading, public nav/footer, a11y at 1440 and 390, fonts",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/S-18.png"
+}

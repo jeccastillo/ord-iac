@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "S-15",
+ "role": "guest",
+ "url": "/forgot-password",
+ "mockup": "-",
+ "expected": "Forgot password page: labelled field, one h1, landmarks, focus rings, fonts",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/S-15.png"
+}

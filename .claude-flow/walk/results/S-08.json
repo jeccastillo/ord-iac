@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "S-08",
+ "role": "eic",
+ "url": "/eic/manuscripts/23",
+ "mockup": "image10",
+ "expected": "EIC desk matches mockup 3.1 (chips, ID/Received/Keywords, files, assigned reviewers, comments, desk decision area), a11y, fonts",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/S-08.png"
+}

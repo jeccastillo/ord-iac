@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "F-31",
+ "role": "guest",
+ "url": "/pages/{9 slugs}",
+ "mockup": "-",
+ "expected": "all nine CMS slugs render a heading; screenshot shows the last (book-of-abstracts) / FOUND: about-us: \"About Us\"; research-activities: \"Research Activities\"; article-submission: \"Article Submission\"; project-submission: \"Project Submission\"; vision-mission: \"Vision Mission\"; our-team: \"Our Team\"; research-playbook: \"Research Playbook\"; journal-access: \"Journal Access\"; book-of-abstracts: \"Book Of Abstracts\"",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-31.png"
+}

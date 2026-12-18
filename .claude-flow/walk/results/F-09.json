@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "F-09",
+ "role": "eic",
+ "url": "/eic/manuscripts/23",
+ "mockup": "-",
+ "expected": "EIC assigns reviewer@example.test: assignment row with due date shown on the desk; reviewer bell count rises (checked at reviewer login) / FOUND: assigned list: [\"Reviewer Demo Due Jan 8, 2027 Assigned\"]",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-09.png"
+}

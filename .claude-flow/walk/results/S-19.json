@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "S-19",
+ "role": "reviewer",
+ "url": "/notifications",
+ "mockup": "-",
+ "expected": "Notifications: items with unread marker/date, one h1, landmarks, focus rings, fonts",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/S-19.png"
+}

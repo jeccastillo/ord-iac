@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "S-14",
+ "role": "guest",
+ "url": "/register",
+ "mockup": "-",
+ "expected": "Register page: labelled fields, one h1, landmarks, focus rings, fonts",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/S-14.png"
+}

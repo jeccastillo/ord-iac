@@ -1,0 +1,96 @@
+# ORD Research Portal — Architecture & Agent Contract
+
+Source of truth: `docs/spec.txt` (requirements) and `docs/design/image*.png` (flowcharts + 19 UI screens, in doc order: image1-2 flowcharts, then screens 1.1 … 5.2).
+Stack: Laravel 12 (PHP 8.2), Inertia 3 + Vue 3 (JS, `<script setup>`), Tailwind 4, SQLite in dev (MySQL-compatible migrations only), dompdf for PDF letters, Socialite for Google/Microsoft SSO.
+Run PHP as `php -d error_reporting=0 artisan ...`. Composer: `php -d error_reporting=0 composer.phar ...`.
+
+## Roles
+Enum `App\Enums\Role` (string-backed, DB table `roles` seeded with slug): `author, eic, reviewer, language_editor, pi, research_admin, evaluator_technical, evaluator_ethics, director`. Many per user via `role_user`. Active role stored in session (`active_role`), switched via `POST /role/switch`. Shared Inertia props (HandleInertiaRequests): `auth.user {id,name,email}`, `auth.roles[]`, `auth.activeRole`, `unreadNotifications`, `flash`.
+
+## Backend conventions (owner: Backend agent)
+- Enums in `app/Enums` (`ManuscriptStatus`, `ProjectStatus`, `CommentVisibility`, `Role`, `SubmissionType`) with the exact status values from spec section 3.
+- Services in `app/Services`: `StatusTransition` (validates allowed transitions, writes `status_history`, `activity_logs`, fires notifications — ALL status changes go through it), `FileStore` (versioned uploads on private disk, never public), `Notifier`.
+- Authorization ONLY via Policies/Gates (`ManuscriptPolicy`, `FilePolicy`, `CommentPolicy`, ...). Controllers call `$this->authorize()`.
+- Blind review is enforced server-side: reviewers/evaluators get only the `anonymized` file and never author fields in props. Files: `files.kind` ∈ `identified|anonymized|revision|response_matrix|proposal|clearance|...`; `identified` = EIC only. Download only through an authorized controller route that streams from private disk.
+- Comments filtered by `visibility` (`everyone|reviewers|confidential|staff`) in a single query scope `Comment::visibleTo($user,$activeRole)`.
+- Polymorphic submission link: `submission_type` + `submission_id` columns (morph map: `manuscript`, `project`).
+- Form Requests for validation; uploads limited to docx/pdf with size cap; mime verified server-side.
+- Rate-limit login; email verification for non-SSO signup; CSRF default.
+- Factories + seeders: one demo user per role (password `password`, dev only) and sample data.
+- Feature tests in `tests/Feature` (Pest not required; PHPUnit).
+
+## Frontend conventions (owner: UI/UX agent)
+- Pages in `resources/js/Pages/<Area>/<Name>.vue`; layouts `Layouts/PublicLayout.vue`, `Layouts/PortalLayout.vue` (sidebar with role switcher, notifications bell). Shared components in `resources/js/Components`.
+- Tailwind 4 theme tokens in `resources/css/app.css` `@theme` — take colours/spacing from the screenshots. Fonts: Plus Jakarta Sans (UI), Source Serif 4 (article titles) — already linked in `resources/views/app.blade.php`.
+- Use Inertia `<Link>`, `useForm`, `router`. Never trust client for authorization; hide UI by `auth.activeRole` only as UX.
+- Accessibility: labels, focus states, semantic landmarks, contrast AA. Desktop-first; public pages responsive.
+- Pages consume ONLY the props listed in the page contract below. If a prop is missing, fix the contract, don't invent endpoints.
+
+## Page contract (route name → Inertia component → props)
+Phase 1 (Foundation + public + Article track). Backend creates routes/controllers returning these; Frontend builds these pages.
+
+| Route name | URL | Component | Props |
+|---|---|---|---|
+| home | GET / | Public/Home | `news[{id,title,excerpt,published_at}]`, `latestArticles[{id,title,authors,abstract,doi,published_at}]`, `activities[...]` |
+| archive | GET /archive | Public/Archive | `issues[{id,volume,number,year,articles[{id,title,authors,pages}]}]`, `filters{q,year}` |
+| article.show | GET /articles/{id} | Public/Article | `article{id,title,authors,abstract,keywords,doi,published_at,pdf_url}` |
+| cms.page | GET /pages/{slug} | Public/Page | `page{title,slug,body}` |
+| login | GET /login | Auth/Login | `status`, `ssoEnabled{google,microsoft}` |
+| register | GET /register | Auth/Register | — |
+| dashboard | GET /dashboard | redirects by active role | — |
+| author.dashboard | GET /author | Author/Dashboard | `manuscripts[{id,title,status,updated_at,stage}]`, `stats` |
+| author.manuscripts.create/store | /author/manuscripts/create | Author/Submit | `subjectAreas[]`; post multipart: title, abstract, keywords, subject_area, coauthors[], file_identified, file_anonymized |
+| author.manuscripts.show | /author/manuscripts/{id} | Author/Manuscript | `manuscript{..., status, statusHistory[], decision?, comments[] (author-visible only)}`, `canRevise` |
+| author.manuscripts.revise | POST | — | revision file + response_matrix file |
+| eic.queue | GET /eic | Eic/Queue | `items[{id,title,status,submitted_at}]`, `metrics` |
+| eic.manuscripts.show | /eic/manuscripts/{id} | Eic/Desk | full manuscript incl. identified file link, `reviewerSuggestions[{id,name,expertise,active,avg_turnaround}]`, `reviews[]`, `comments[]` |
+| eic.manuscripts.deskDecision / assignReviewer / decide | POST | — | — |
+| reviewer.dashboard | /reviewer | Reviewer/Dashboard | `assignments[{id,title,due_at,status}]`, `metrics` |
+| reviewer.review.show/submit | /reviewer/assignments/{id} | Reviewer/Review | `assignment`, `manuscript{title,abstract,anonymized_file_url}` (NO author data), rubric fields: scores 1-5, comments_to_authors, comments_confidential, recommendation |
+| copyedit.* , publish.* | Phase 2 | Editor/* | — |
+| admin.users, admin.activity | /admin/users, /admin/activity | Admin/Users, Admin/Activity | paginated |
+| notifications | /notifications | Portal/Notifications | paginated |
+
+Phase 2 (Publication) and Phase 3 (Project track + PDF letter, milestones, tranches) extend this table; the Architect updates it before each phase starts.
+
+## Review gates (Architect)
+After each agent completes: Architect reviews diff against this contract, spec statuses, and security rules; QA/Security agent writes tests (blind-review leakage, file access, comment visibility, role escalation, IDOR, upload validation, mass assignment) and reports failures; failures go back to the owning agent.
+
+## Contract addendum (Phase 1, agreed by Architect from the UI/UX report)
+Backend MUST match these; they are what the built Vue pages call/read.
+- `/` renders `Public/Home` (remove the `Welcome` route; the page was deleted).
+- Auth: `POST /logout`, `POST /role/switch {role: slug}`, `POST /register {name,email,backup_email,password,password_confirmation}`, SSO `/auth/google/redirect`, `/auth/microsoft/redirect` (+ callbacks), `/forgot-password`. Shared props `auth.roles` and `auth.activeRole` are role slug strings.
+- Author: `POST /author/manuscripts` (multipart: title, abstract, keywords[], subject_area, coauthors[{name,affiliation,email}], file_anonymized, file_identified); `POST /author/manuscripts/{id}/revise` (revision, response_matrix).
+- EIC: `POST /eic/manuscripts/{id}/desk-decision {decision: send_to_review|return_for_formatting|desk_reject}`; `/assign-reviewer {reviewer_id}`; `/decide {decision: accept|minor_revisions|major_revisions|reject, comments}`; `/comments {body, visibility: everyone|reviewers|confidential|staff}`.
+- Eic/Desk props add: `manuscript.files[{id,kind,name,size,url}]`, `manuscript.authors`, `manuscript.stage`; `reviews[]` entries include `reviewer_name`, `recommendation`.
+- Reviewer: `POST /reviewer/assignments/{id}` (scores{originality,methodology,clarity,literature} 1-5, comments_to_authors, comments_confidential, recommendation); page prop `assignment.review` holds a saved draft. No author data ever.
+- `stats` / `metrics` are flat `{key: value}` objects.
+- Admin/Users, Admin/Activity, Portal/Notifications props: `users`, `activities`, `notifications` as Laravel paginators (`data`, `links`).
+- `Public/Page.body` is rendered as raw HTML => backend MUST sanitize CMS HTML on save/output (XSS). QA will test this.
+- Seed CMS pages with slugs: about-us, research-activities, article-submission, project-submission, vision-mission, our-team, research-playbook, journal-access, book-of-abstracts.
+
+### UI integration additions
+- Published articles include `issue{id,volume,number,year}` (or null) and `pages`; `pdf_url` points to `GET /articles/{id}/pdf` only for a published PDF. Only files of kind `published_pdf` are public.
+- `Eic/Desk` adds `assignments[{id,reviewer_id,reviewer_name,status,due_at}]` and `reviewSummary{assigned,completed,pending}`. New assignments default to `REVIEW_DUE_DAYS` (21 days).
+- Author-visible manuscript comments include `visibility` and `user{name}`. Author dashboard `stats` has `active`, `in_review`, `published`, `drafts`.
+- Admin user rows include `affiliation`, `login` (last login time), and `status`; `filters` includes `q` and `role`.
+- Notification rows include a human-readable `body` and a `url` when the current role is authorized for the related manuscript.
+
+## Contract addendum (Phase 2: drafts and article type) (approved by Architect 2026-12-18)
+
+- `POST /author/manuscripts/drafts` saves a draft; `POST /author/manuscripts/{manuscript}/draft` updates an owned draft. Both accept optional submission fields and private files and redirect to the create page with `?draft={id}`.
+- `POST /author/manuscripts` accepts optional `draft_id` and requires `article_type`; ArticleType values are `original_research`, `review_article`, `short_communication`, and `case_study`. Drafts may omit `article_type`.
+- `Author/Submit` receives `articleTypes[{value,label}]` and `draft` (null or `{id,title,abstract,keywords,subject_area,article_type,coauthors,files}`).
+- `Author/Dashboard` manuscript rows include `resume_url` for drafts, otherwise null. `Eic/Desk` includes `manuscript.article_type`.
+
+Reviewer/Review additionally receives `comments[{id,body,visibility,created_at,user{name}}]`, filtered through `Comment::visibleTo` for the assigned reviewer. The displayed name is `Editorial team` to avoid exposing author identity; Review.vue must render this prop (UI/UX owner).
+
+## Phase 2 props (approved by Architect 2026-12-18)
+
+- `Public/Article`: `article.subject_area`, `article.article_type_label`, `article.received_at`, `article.accepted_at`, `article.authors[{name,affiliation}]`, and `related[{id,title}]` (at most three other published articles in the same issue). Received date is submission time; accepted date comes from status history and may be null.
+- `Public/Archive`: `issues[].articles[].pdf_url`, `subjectAreas[]`, and `filters.subject_area`; `subject_area` filters published articles.
+- `Author/Dashboard`: `manuscripts[].reference` and `submitted_at`.
+- `Author/Manuscript`: `manuscript.reviewComments[{id,reviewer_label,comments_to_authors,submitted_at}]` contains author-facing feedback from completed reviews after a decision only, labelled Reviewer 1, Reviewer 2, etc.; everyone-visible editorial comments remain in `manuscript.comments`; `manuscript.decision.revision_due_at` is a date or null.
+- `POST /eic/manuscripts/{id}/decide` accepts optional `revision_deadline` (future date, minor/major revisions only), stored as `revision_due_at` on the decision.
+
+- `Reviewer/Dashboard.metrics.average_turnaround_days` is the mean elapsed days from acceptance (or assignment creation when acceptance is absent) to completion for that reviewer, rounded to one decimal, or null when no completed assignments have valid dates. EIC reviewer suggestions use the same calculation.

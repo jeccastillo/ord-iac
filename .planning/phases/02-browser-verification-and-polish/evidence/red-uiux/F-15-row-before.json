@@ -1,0 +1,11 @@
+{
+ "id": "F-15",
+ "role": "author",
+ "url": "/author/manuscripts/17",
+ "mockup": "-",
+ "expected": "author uploads revision and response matrix: status revision_submitted / FOUND: status is \"Major revisions\" after the revision upload / Chain invalid (see F-11). The revision form appeared and the upload was submitted, but the status badge stayed \"Major revisions\" (stale props, same cause as F-08 in Author/Manuscript.vue).",
+ "result": "failed",
+ "console": "none",
+ "owner": "UI/UX",
+ "screenshot": "screens/F-15.png"
+}

@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "F-22",
+ "role": "guest",
+ "url": "/forgot-password",
+ "mockup": "-",
+ "expected": "forgot password for walker-r1@external.test: status message shown / FOUND: status: We have emailed your password reset link.",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-22.png"
+}

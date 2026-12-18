@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "F-27",
+ "role": "research_admin",
+ "url": "/logout",
+ "mockup": "-",
+ "expected": "logout lands on a public page; /author then redirects to /login / FOUND: after logout: /",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-27.png"
+}

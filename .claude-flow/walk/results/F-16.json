@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "F-16",
+ "role": "eic",
+ "url": "/eic/manuscripts/2",
+ "mockup": "-",
+ "expected": "desk decision return_for_formatting on \"Sample manuscript: submitted\": status returned_for_formatting / FOUND: status badge: Returned for formatting",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-16.png"
+}

@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "F-30",
+ "role": "eic",
+ "url": "/notifications",
+ "mockup": "-",
+ "expected": "notifications as eic: list renders, unread count clears, pagination link works / FOUND: unread badge before: 31; list items: 20; unread after visiting on same response: 0",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-30.png"
+}

@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "F-11",
+ "role": "reviewer",
+ "url": "/reviewer/assignments/1",
+ "mockup": "-",
+ "expected": "reviewer submits scores 1-5, comments, CONFIDENTIAL-MARKER, recommendation; accepts the confirm: assignment completed and form locked / FOUND: confirm accepted (window.confirm stub): [\"Submit review? You can't edit it after submitting.\"]",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-11.png"
+}

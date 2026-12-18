@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "F-23",
+ "role": "guest",
+ "url": "reset link from log, then /login",
+ "mockup": "-",
+ "expected": "open the reset link, set a new password, log in with it: login succeeds / FOUND: after login: /author",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-23.png"
+}

@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "F-01",
+ "role": "guest",
+ "url": "/login",
+ "mockup": "-",
+ "expected": "wrong author password shows inline error and stays on /login; six wrong passwords for language_editor show the throttle message / FOUND: inline error: The provided credentials do not match our records.; throttle message after attempt 6: Too many login attempts. Please try again in 51 seconds.",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-01.png"
+}

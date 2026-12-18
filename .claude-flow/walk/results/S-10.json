@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "S-10",
+ "role": "reviewer",
+ "url": "/reviewer/assignments/1",
+ "mockup": "image12",
+ "expected": "Review form matches mockup 3.3 (rubric, recommendation, summary), a11y, fonts",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/S-10.png"
+}

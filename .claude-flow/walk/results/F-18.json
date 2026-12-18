@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "F-18",
+ "role": "eic",
+ "url": "/eic/manuscripts/7",
+ "mockup": "-",
+ "expected": "EIC decides accept on \"Sample manuscript: under_review\": status accepted / FOUND: status badge: Accepted",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-18.png"
+}

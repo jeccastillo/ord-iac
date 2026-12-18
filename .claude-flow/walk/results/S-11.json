@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "S-11",
+ "role": "eic",
+ "url": "/eic/manuscripts/23",
+ "mockup": "image13",
+ "expected": "EIC decision panel matches mockup 3.4 (reviews table, decision options, revision deadline, Release decision), a11y, fonts",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/S-11.png"
+}

@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "F-28",
+ "role": "guest",
+ "url": "/archive?q=Sample",
+ "mockup": "-",
+ "expected": "archive search q=Sample: list filtered, URL carries q / FOUND: issue article rows after search: 1; page says: results",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-28.png"
+}

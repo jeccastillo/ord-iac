@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "F-25",
+ "role": "guest",
+ "url": "http://127.0.0.1:8001/login",
+ "mockup": "-",
+ "expected": "Both SSO controls and provider redirect hosts / FOUND: google: 302 accounts.google.com; microsoft: 302 login.microsoftonline.com",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-25.png"
+}

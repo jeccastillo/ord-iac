@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "S-16",
+ "role": "guest",
+ "url": "http://127.0.0.1:8000/reset-password/3ec13b5c244001776dca8b20d65e7345e65930c03d7d8b6149b3b1267b50ab72?email=…",
+ "mockup": "-",
+ "expected": "Reset password page: labelled fields, one h1, landmarks, focus rings, fonts",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/S-16.png"
+}

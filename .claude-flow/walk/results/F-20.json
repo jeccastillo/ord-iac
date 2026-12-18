@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "F-20",
+ "role": "walker",
+ "url": "/email/verify",
+ "mockup": "-",
+ "expected": "Resend verification email: status message shown and a second verification mail for walker-r1@external.test appears in storage/logs/laravel.log / FOUND: resend button text: \"Resend link\" (WALK-ROWS names it \"Resend verification email\"); mails to walker in log: 1 -> 2",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-20.png"
+}

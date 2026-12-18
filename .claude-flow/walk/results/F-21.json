@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "F-21",
+ "role": "walker",
+ "url": "newest verification link from storage/logs/laravel.log",
+ "mockup": "-",
+ "expected": "opening the newest verification link verifies the email and lands in the portal / FOUND: landed on /author",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-21.png"
+}

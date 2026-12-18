@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "F-02",
+ "role": "author",
+ "url": "/login",
+ "mockup": "-",
+ "expected": "author@example.test logs in and lands on /author",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-02.png"
+}

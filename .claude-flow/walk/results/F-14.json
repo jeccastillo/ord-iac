@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "F-14",
+ "role": "author",
+ "url": "/author/manuscripts/23 and /notifications",
+ "mockup": "-",
+ "expected": "author view and /notifications: VIS-everyone present; VIS-reviewers, VIS-confidential, VIS-staff and CONFIDENTIAL-MARKER absent from page text and page data",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-14.png"
+}

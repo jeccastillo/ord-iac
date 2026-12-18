@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "F-17",
+ "role": "eic",
+ "url": "/eic/manuscripts/3",
+ "mockup": "-",
+ "expected": "desk decision desk_reject on \"Sample manuscript: under_desk_review\": status desk_rejected / FOUND: status badge: Desk rejected",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-17.png"
+}

@@ -1,0 +1,24 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.2.12
+Configuration: C:\xampp8\htdocs\ord-portal\phpunit.xml
+
+F                                                                   1 / 1 (100%)
+
+Time: 00:00.554, Memory: 50.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\WalkBackendFixTest::test_f06_seeded_subject_areas_are_available_to_submit
+Property [subjectAreas] was marked as invalid using a closure.
+Failed asserting that false is true.
+
+C:\xampp8\htdocs\ord-portal\vendor\laravel\framework\src\Illuminate\Testing\Fluent\Concerns\Matching.php:28
+C:\xampp8\htdocs\ord-portal\tests\Feature\WalkBackendFixTest.php:19
+C:\xampp8\htdocs\ord-portal\vendor\inertiajs\inertia-laravel\src\Testing\TestResponseMacros.php:26
+C:\xampp8\htdocs\ord-portal\vendor\laravel\framework\src\Illuminate\Macroable\Traits\Macroable.php:132
+C:\xampp8\htdocs\ord-portal\vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:2014
+C:\xampp8\htdocs\ord-portal\tests\Feature\WalkBackendFixTest.php:19
+
+FAILURES!
+Tests: 1, Assertions: 8, Failures: 1.

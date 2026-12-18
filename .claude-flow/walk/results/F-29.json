@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "F-29",
+ "role": "research_admin",
+ "url": "/admin/users",
+ "mockup": "-",
+ "expected": "admin users: filter q=author and role=author, then a pagination link: filters kept on every page",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-29.png"
+}

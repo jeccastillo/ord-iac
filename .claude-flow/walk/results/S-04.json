@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "S-04",
+ "role": "guest",
+ "url": "/login",
+ "mockup": "image6",
+ "expected": "Login screen matches mockup 1.4, labelled fields, one h1, header/nav/main landmarks, focus rings, fonts",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/S-04.png"
+}

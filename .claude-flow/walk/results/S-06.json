@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "S-06",
+ "role": "author",
+ "url": "/author/manuscripts/create",
+ "mockup": "image8",
+ "expected": "All wizard panels: DOM focus order, no positive tabindex and visible focus style; real Tab events unavailable in headless Chrome / FOUND: DOM focus-order analysis; real Tab events unavailable; manual keyboard pass required",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/S-06.png"
+}

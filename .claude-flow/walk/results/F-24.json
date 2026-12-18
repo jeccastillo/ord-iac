@@ -1,0 +1,12 @@
+{
+ "run": "r4",
+ "id": "F-24",
+ "role": "guest",
+ "url": "/login, /auth/google/redirect, /auth/microsoft/redirect (port 8000)",
+ "mockup": "-",
+ "expected": "/login shows no SSO buttons; both redirect URLs return 503 without a stack trace, never 500 / FOUND: google: HTTP 503; microsoft: HTTP 503",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-24.png"
+}

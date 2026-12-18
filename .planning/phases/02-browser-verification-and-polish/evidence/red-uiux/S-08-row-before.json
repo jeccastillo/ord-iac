@@ -1,0 +1,11 @@
+{
+ "id": "S-08",
+ "role": "eic",
+ "url": "/eic/manuscripts/17",
+ "mockup": "image10",
+ "expected": "EIC desk matches mockup 3.1 (chips, ID/Received/Keywords, files, assigned reviewers, comments, desk decision area), a11y, fonts / MOCKUP/UI: comment timestamps render as raw ISO strings (\"2026-12-18T09:26:43.000000Z\") in CommentThread (same on reviewer and author pages); format with fmtDate.",
+ "result": "failed",
+ "console": "none",
+ "owner": "UI/UX",
+ "screenshot": "screens/S-08.png"
+}

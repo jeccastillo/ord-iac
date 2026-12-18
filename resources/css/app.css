@@ -1,0 +1,62 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../**/*.vue';
+
+/* Both fonts are SIL OFL 1.1; shortcut: latin subset only, add latin-ext if names with extended diacritics render in the fallback font. */
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    src: url('./fonts/PlusJakartaSans-latin.woff2') format('woff2');
+    font-weight: 400 700;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Source Serif 4';
+    src: url('./fonts/SourceSerif4-latin.woff2') format('woff2');
+    font-weight: 600 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    --color-navy-950: #0a1b4a;
+    --color-navy-900: #0b1f4d;
+    --color-navy-800: #14295e;
+    --color-navy-700: #1d3470;
+    --color-brand-700: #1236a8;
+    --color-brand-600: #1a47c8;
+    --color-brand-100: #e3ebff;
+    --color-brand-50: #eef2ff;
+    --color-ink: #0f172a;
+    --color-muted: #475569;
+    --color-line: #e2e6ef;
+    --color-surface: #f6f7fb;
+    --color-ok-700: #15703f;
+    --color-ok-100: #dcf5e6;
+    --color-warn-700: #8a5300;
+    --color-warn-100: #fdf0d5;
+    --color-bad-700: #b3203a;
+    --color-bad-100: #fde4e8;
+}
+
+@layer base {
+    body { @apply bg-white font-sans text-ink antialiased; }
+    :focus-visible { outline: 2px solid var(--color-brand-600); outline-offset: 2px; }
+}
+
+@layer components {
+    .btn { @apply inline-flex whitespace-nowrap items-center justify-center gap-2 rounded-lg border border-line bg-white px-4 py-2 text-sm font-semibold text-ink transition hover:bg-surface disabled:cursor-not-allowed disabled:opacity-50; }
+    .btn-primary { @apply border-brand-600 bg-brand-600 text-white hover:bg-brand-700; }
+    .btn-danger { @apply border-bad-100 text-bad-700 hover:bg-bad-100; }
+    .card { @apply rounded-xl border border-line bg-white p-6; }
+    .field { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-ink placeholder:text-slate-500; }
+    .label { @apply mb-1.5 block text-sm font-semibold text-ink; }
+    .err { @apply mt-1 text-sm text-bad-700; }
+    .eyebrow { @apply text-xs font-bold uppercase tracking-wider text-brand-600; }
+}
