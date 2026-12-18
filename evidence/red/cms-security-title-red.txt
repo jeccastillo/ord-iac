@@ -1,0 +1,217 @@
+   PASS  Tests\Unit\ExampleTest
+  ✓ that true is true
+   WARN  Tests\Feature\ActivityAuditTest
+  ! eic comment assignment decision and review log actor and submission without confidential text → file_get_co… 0.41s  
+   WARN  Tests\Feature\ArticleEndpointsTest
+  ! author submission show revision and access → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\worktree… 0.13s  
+  ! reviewer endpoints hide authors and reject idor → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\wor… 0.06s  
+  ! uploads reject mime and extension mismatch → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\worktree… 0.03s  
+   WARN  Tests\Feature\AuthFlowTest
+  ! registration sends verification and assigns author role → file_get_contents(C:\xampp8\htdocs\ord-portal\.cl… 0.04s  
+  ! switching to unassigned role is denied → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\worktrees\ag… 0.02s  
+   WARN  Tests\Feature\AuthenticationAuditTest
+  ! authentication audit never stores credentials or tokens → file_get_contents(C:\xampp8\htdocs\ord-portal\.cl… 0.28s  
+   WARN  Tests\Feature\AuthorReviewFeedbackTest
+  ! completed reviews are anonymous and only shown after decision → file_get_contents(C:\xampp8\htdocs\ord-port… 0.04s  
+   WARN  Tests\Feature\BackendSecurityTest
+  ! transition records history and notifies and rejects invalid transition → file_get_contents(C:\xampp8\htdocs… 0.02s  
+  ! files are private versioned and reviewers only access assigned anonymous files → file_get_contents(C:\xampp… 0.04s  
+  ! comments and manuscripts are scoped to roles and assignments → file_get_contents(C:\xampp8\htdocs\ord-porta… 0.03s  
+   WARN  Tests\Feature\BookOfAbstractsTest
+  ! lists only published articles grouped newest first without private data → file_get_contents(C:\xampp8\htdoc… 0.04s  
+  ! page is public → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\worktrees\agent-aecd2534404ba1231\.e… 0.02s  
+   WARN  Tests\Feature\CmsAdminTest
+  ! every other role gets 403 on every cms route → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\worktr… 0.29s  
+  ! admin role is required even if user holds it but is acting as another → file_get_contents(C:\xampp8\htdocs… 0.02s  
+  ! content overview props → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\worktrees\agent-aecd2534404b… 0.03s  
+  ! page crud is sanitized validated and logged → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\worktre… 0.04s  
+  ! unsanitized output is still clean for legacy rows → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\w… 0.02s  
+  ! page slug validation → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\worktrees\agent-aecd2534404ba1… 0.04s  
+  ! seeded nav pages cannot be deleted or renamed → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\workt… 0.05s  
+  ! news crud sanitized and logged → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\worktrees\agent-aecd… 0.03s  
+  ! activity crud appears on home → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\worktrees\agent-aecd2… 0.04s  
+  ! volumes and issues → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\worktrees\agent-aecd2534404ba123… 0.04s  
+   WARN  Tests\Feature\CopyeditingFlowTest
+  ! only eic assigns language editor on accepted manuscript → file_get_contents(C:\xampp8\htdocs\ord-portal\.cl… 0.11s  
+  ! language editor only reaches assigned manuscripts → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\w… 0.04s  
+  ! copyedited upload is versioned and validated → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\worktr… 0.04s  
+  ! checklist ownership and automatic ready for publication → file_get_contents(C:\xampp8\htdocs\ord-portal\.cl… 0.06s  
+  ! publish preconditions irreversibility and neutral notices → file_get_contents(C:\xampp8\htdocs\ord-portal\.… 0.07s  
+  ! future publish date stays hidden and non eic cannot publish → file_get_contents(C:\xampp8\htdocs\ord-portal… 0.05s  
+  ! eic creates volume and issue with unique numbers → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\wo… 0.04s  
+  ! eic queue lists accepted and copyediting → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\worktrees… 0.03s  
+   WARN  Tests\Feature\CopyeditingPolicyTest
+  ! copyedit ability is limited to assigned language editor → file_get_contents(C:\xampp8\htdocs\ord-portal\.cl… 0.03s  
+  ! language editor file rules → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\worktrees\agent-aecd2534… 0.03s  
+  ! published notice is neutral and reaches authors and completed reviewers once → file_get_contents(C:\xampp8… 0.03s  
+   WARN  Tests\Feature\EicWorkflowTest
+  ! eic flow and restricted comments → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\worktrees\agent-ae… 0.07s  
+  ! reviewer suggestions average completed turnaround → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\w… 0.03s  
+  ! coi and admin access are enforced → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\worktrees\agent-a… 0.05s  
+   WARN  Tests\Feature\ExampleTest
+  ! the application returns a successful response → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\workt… 0.02s  
+   WARN  Tests\Feature\IntendedRedirectTest
+  ! local path is allowed and host bypasses are rejected → file_get_contents(C:\xampp8\htdocs\ord-portal\.claud… 0.04s  
+   WARN  Tests\Feature\ManuscriptDraftTest
+  ! save validate and update draft with private files → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\w… 0.06s  
+  ! create props resume and submit same draft → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\worktrees… 0.07s  
+  ! draft id is authorized and eic queue hides drafts → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\w… 0.03s  
+   WARN  Tests\Feature\ModelFactoriesTest
+  ! factories and relations → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\worktrees\agent-aecd2534404… 0.05s  
+   WARN  Tests\Feature\NotificationBadgeTest
+  ! badge updates on notification response and only marks own notifications read → file_get_contents(C:\xampp8… 0.06s  
+   WARN  Tests\Feature\PhaseTwoPropsTest
+  ! article related and archive props only show published content → file_get_contents(C:\xampp8\htdocs\ord-port… 0.04s  
+  ! author receives only everyone comments and revision deadline → file_get_contents(C:\xampp8\htdocs\ord-porta… 0.03s  
+  ! deadline must be future and only on revision decisions → file_get_contents(C:\xampp8\htdocs\ord-portal\.cla… 0.02s  
+   WARN  Tests\Feature\PublicPagesTest
+  ! cms markup is safe when rendered as html → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\worktrees… 0.02s  
+  ! safe markup and links are preserved and dangerous attributes removed → file_get_contents(C:\xampp8\htdocs\o… 0.02s  
+  ! home uses public component → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\worktrees\agent-aecd2534… 0.03s  
+   WARN  Tests\Feature\ReviewerMetricsTest
+  ! average uses acceptance or creation and excludes other reviewers → file_get_contents(C:\xampp8\htdocs\ord-p… 0.04s  
+  ! average is null with no completed assignments → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\workt… 0.02s  
+   WARN  Tests\Feature\RichDemoSeederTest
+  ! idempotent rich data and unread notifications are preserved → file_get_contents(C:\xampp8\htdocs\ord-portal… 0.26s  
+  ! rich demo seeder does nothing in production → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\worktre… 0.02s  
+   FAIL  Tests\Feature\Security\CmsSecurityTest
+  ! only research admin passes on every admin content route → file_get_contents(C:\xampp8\htdocs\ord-portal\.cl… 0.54s  
+  ! hostile html is sanitized on create and update for pages news and activities → file_get_contents(C:\xampp8… 0.59s  
+  ! legitimate markup survives and poisoned legacy rows are cleaned on output → file_get_contents(C:\xampp8\htd… 0.02s  
+  ⨯ titles excerpts and slugs cannot carry markup                                                                0.03s  
+  ! oversized and malformed input is rejected without server errors → file_get_contents(C:\xampp8\htdocs\ord-po… 0.08s  
+  ! slugs are constrained and unique → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\worktrees\agent-ae… 0.13s  
+  ! navigation pages cannot be deleted renamed or reached through the activity routes → file_get_contents(C:\xa… 0.19s  
+  ! mass assignment in cms payloads is ignored → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\worktree… 0.04s  
+  ! volumes and issues validate numbers and uniqueness → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude… 0.08s  
+  ! every cms write logs activity without raw bodies → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\wo… 0.06s  
+  ! book of abstracts lists only publicly published and exposes no private data → file_get_contents(C:\xampp8\h… 0.07s  
+   WARN  Tests\Feature\Security\CommentFlowVisibilityTest
+  ! author manuscript hides restricted comments and review → file_get_contents(C:\xampp8\htdocs\ord-portal\.cla… 0.07s  
+  ! author notifications never include comment text in body or url → file_get_contents(C:\xampp8\htdocs\ord-por… 0.07s  
+  ! reviewer sees permitted comments without restricted comments → file_get_contents(C:\xampp8\htdocs\ord-porta… 0.07s  
+  ! eic sees all comments and confidential review → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\workt… 0.08s  
+  ! staff without manuscript access cannot read comments or review → file_get_contents(C:\xampp8\htdocs\ord-por… 0.08s  
+   WARN  Tests\Feature\Security\CommentResponseMatrixTest
+  ! comment visibility for every value in each role endpoint with data set #0 → file_get_contents(C:\xampp8\htd… 0.03s  
+  ! comment visibility for every value in each role endpoint with data set #1 → file_get_contents(C:\xampp8\htd… 0.03s  
+  ! comment visibility for every value in each role endpoint with data set #2 → file_get_contents(C:\xampp8\htd… 0.03s  
+  ! other reviewers cannot view assignment or its comment markers → file_get_contents(C:\xampp8\htdocs\ord-port… 0.02s  
+   WARN  Tests\Feature\Security\ExpandedSecurityTest
+  ! reviewer inertia props never expose author data → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\wor… 0.03s  
+  ! private files are not available under public storage url → file_get_contents(C:\xampp8\htdocs\ord-portal\.c… 0.03s  
+  ! comment visibility on author and eic endpoints → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\work… 0.04s  
+  ! oversized submission and revision uploads are rejected → file_get_contents(C:\xampp8\htdocs\ord-portal\.cla… 0.03s  
+  ! traversal filename does not escape private storage → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude… 0.03s  
+  ! external intended login redirect is rejected → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\worktr… 0.02s  
+  ! decision replay does not create another decision → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\wo… 0.03s  
+  ! illegal desk decision returns a client error → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\worktr… 0.02s  
+   WARN  Tests\Feature\Security\PublicationSecurityTest
+  ! only eic assigns and only accepted manuscripts to language editors → file_get_contents(C:\xampp8\htdocs\ord… 0.13s  
+  ! language editor cannot reach other editors or unassigned manuscripts → file_get_contents(C:\xampp8\htdocs\o… 0.14s  
+  ! every new route is denied to other roles and forged sessions → file_get_contents(C:\xampp8\htdocs\ord-porta… 0.33s  
+  ! checklist ownership cannot skip states and ready needs all three → file_get_contents(C:\xampp8\htdocs\ord-p… 0.11s  
+  ! publish rejects bad input and stores nothing → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\worktr… 0.13s  
+  ! publish only when ready and filename cannot escape storage → file_get_contents(C:\xampp8\htdocs\ord-portal… 0.10s  
+  ! mass assignment in publish payload is ignored → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\workt… 0.08s  
+  ! published manuscript is final through every route → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\w… 0.12s  
+  ! future publication date keeps article off every public surface → file_get_contents(C:\xampp8\htdocs\ord-por… 0.12s  
+  ! published notices are neutral single and do not unmask reviewers → file_get_contents(C:\xampp8\htdocs\ord-p… 0.10s  
+  ! every new mutating route is exercised and logs activity → file_get_contents(C:\xampp8\htdocs\ord-portal\.cl… 0.11s  
+   WARN  Tests\Feature\Security\PublishedAndAuthorPropsSecurityTest
+  ! author page exposes only completed author feedback after decision → file_get_contents(C:\xampp8\htdocs\ord-… 0.04s  
+  ! author receives no review comments before a decision → file_get_contents(C:\xampp8\htdocs\ord-portal\.claud… 0.03s  
+  ! public article archive and related exclude unpublished and private data → file_get_contents(C:\xampp8\htdoc… 0.04s  
+  ! public pdf url requires published pdf kind and mime → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude… 0.03s  
+   WARN  Tests\Feature\Security\RouteAuditTest
+  ! mutating route inventory is complete → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\worktrees\agen… 0.02s  
+  ! each successful state change writes an activity log with data set "login" → file_get_contents(C:\xampp8\htd… 0.03s  
+  ! each successful state change writes an activity log with data set "register" → file_get_contents(C:\xampp8… 0.03s  
+  ! each successful state change writes an activity log with data set "logout" → file_get_contents(C:\xampp8\ht… 0.03s  
+  ! each successful state change writes an activity log with data set "email/verification-notification" → file_… 0.03s  
+  ! each successful state change writes an activity log with data set "role/switch" → file_get_contents(C:\xamp… 0.03s  
+  ! each successful state change writes an activity log with data set "reviewer/assignments/{assignment}" → fil… 0.03s  
+  ! each successful state change writes an activity log with data set "author/manuscripts" → file_get_contents(… 0.04s  
+  ! each successful state change writes an activity log with data set "author/manuscripts/drafts" → file_get_co… 0.03s  
+  ! each successful state change writes an activity log with data set "author/manuscripts/{manuscript}/draft" →… 0.03s  
+  ! each successful state change writes an activity log with data set "author/manuscripts/{manuscript}/revise"…  0.04s  
+  ! each successful state change writes an activity log with data set "eic/manuscripts/{manuscript}/desk-decisi… 0.03s  
+  ! each successful state change writes an activity log with data set "eic/manuscripts/{manuscript}/assign-revi… 0.04s  
+  ! each successful state change writes an activity log with data set "eic/manuscripts/{manuscript}/decide" → f… 0.03s  
+  ! each successful state change writes an activity log with data set "eic/manuscripts/{manuscript}/comments" →… 0.03s  
+  ! each successful state change writes an activity log with data set "eic/copyediting/{manuscript}/assign" → f… 0.03s  
+  ! each successful state change writes an activity log with data set "eic/copyediting/{manuscript}/checklist"…  0.03s  
+  ! each successful state change writes an activity log with data set "eic/copyediting/{manuscript}/publish" →…  0.04s  
+  ! each successful state change writes an activity log with data set "eic/volumes" → file_get_contents(C:\xamp… 0.03s  
+  ! each successful state change writes an activity log with data set "eic/issues" → file_get_contents(C:\xampp… 0.03s  
+  ! each successful state change writes an activity log with data set "copyeditor/manuscripts/{manuscript}/uplo… 0.04s  
+  ! each successful state change writes an activity log with data set "copyeditor/manuscripts/{manuscript}/lang… 0.03s  
+  ! each successful state change writes an activity log with data set "forgot-password" → file_get_contents(C:… 0.23s  
+  ! each successful state change writes an activity log with data set "reset-password" → file_get_contents(C:\x… 0.04s  
+  ! another author cannot update a draft → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\worktrees\agen… 0.03s  
+  ! submitted manuscript cannot be updated via draft route → file_get_contents(C:\xampp8\htdocs\ord-portal\.cla… 0.02s  
+  ! csrf rejects missing and invalid token and accepts valid token → file_get_contents(C:\xampp8\htdocs\ord-por… 0.23s  
+   WARN  Tests\Feature\Security\SecurityBoundaryTest
+  ! registration ignores injected roles → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\worktrees\agent… 0.04s  
+  ! forged active role cannot access eic queue → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\worktree… 0.02s  
+  ! login is rate limited after five attempts → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\worktrees… 0.06s  
+  ! creating an eic comment records an activity log → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\wor… 0.02s  
+   WARN  Tests\Feature\Security\SsoPdfNotificationSecurityTest
+  ! institutional email password registration is rejected → file_get_contents(C:\xampp8\htdocs\ord-portal\.clau… 0.02s  
+  ! sso callback does not preserve attackers password on existing account → file_get_contents(C:\xampp8\htdocs… 0.05s  
+  ! pdf route requires published article and explicit public pdf with data set "draft" → file_get_contents(C:\x… 0.02s  
+  ! pdf route requires published article and explicit public pdf with data set "future" → file_get_contents(C:… 0.03s  
+  ! pdf route requires published article and explicit public pdf with data set "identified" → file_get_contents… 0.03s  
+  ! pdf route requires published article and explicit public pdf with data set "anonymized" → file_get_contents… 0.03s  
+  ! pdf route requires published article and explicit public pdf with data set "wrong mime" → file_get_contents… 0.03s  
+  ! pdf route requires published article and explicit public pdf with data set "public" → file_get_contents(C:… 0.03s  
+  ! notification links obey item access and notification ownership with data set #0 → file_get_contents(C:\xamp… 0.03s  
+  ! notification links obey item access and notification ownership with data set #1 → file_get_contents(C:\xamp… 0.03s  
+  ! notification links obey item access and notification ownership with data set #2 → file_get_contents(C:\xamp… 0.03s  
+   WARN  Tests\Feature\Security\WebRootExposureTest
+  ! root htaccess guards the project → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\worktrees\agent-ae… 0.02s  
+  ! private and source files are not served → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\worktrees\a… 0.02s  
+   WARN  Tests\Feature\SsoAndNotificationsTest
+  ! sso rejects other domains for both providers → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\worktr… 0.02s  
+  ! google sso requires verified email and signs in valid identity → file_get_contents(C:\xampp8\htdocs\ord-por… 0.02s  
+  ! notifications are scoped to user and marked read → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\wo… 0.04s  
+   WARN  Tests\Feature\SsoPrehijackTest
+  ! institutional registration is rejected case insensitively → file_get_contents(C:\xampp8\htdocs\ord-portal\.… 0.02s  
+  ! sso recovers unverified account and revokes old credentials and sessions → file_get_contents(C:\xampp8\htdo… 0.03s  
+  ! other provider subject cannot claim an existing identity by email → file_get_contents(C:\xampp8\htdocs\ord-… 0.02s  
+  ! old session version is rejected → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\worktrees\agent-aec… 0.02s  
+   WARN  Tests\Feature\UiContractTest
+  ! public pdf only serves published pdf for published articles → file_get_contents(C:\xampp8\htdocs\ord-portal… 0.04s  
+  ! admin role filter and author comments and stats → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\wor… 0.04s  
+  ! eic assignment deadline and summary → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\worktrees\agent… 0.03s  
+  ! notifications include authorized destination → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\worktr… 0.03s  
+   WARN  Tests\Feature\WalkBackendFixTest
+  ! f01 only failed login attempts are throttled with inline message → file_get_contents(C:\xampp8\htdocs\ord-p… 1.07s  
+  ! f06 seeded subject areas are available to submit → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\wo… 0.25s  
+   WARN  Tests\Feature\WalkGapClosureTest
+  ! seeded users and eic notifications support filtered pagination idempotently → file_get_contents(C:\xampp8\h… 0.34s  
+  ! demo pagination data is not seeded in production → file_get_contents(C:\xampp8\htdocs\ord-portal\.claude\wo… 0.03s  
+  ! reviewer comments contract is documented and remains neutral after submit → file_get_contents(C:\xampp8\htd… 0.03s  
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Security\CmsSecurityTest > titles excerpts and slugs cannot carry markup                       
+  page/activity title: markup stored in title: <script>alert(1)</script>
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'alert(1)'
++'<script>alert(1)</script>'
+  at tests\Feature\Security\CmsSecurityTest.php:40
+     36▕             }
+     37▕         }
+     38▕         $this->assertDoesNotMatchRegularExpression('/<\s*(script|iframe|svg|img|style|object|embed|form|input|meta|link|base|math)/i',$html,$label);
+     39▕     }
+  ➜  40▕     private function assertSafeTitle(string $title, string $label): void { $this->assertSame(strip_tags($title),$title,"{$label}: markup stored in title: {$title}"); }
+     41▕     private function logs(): int { return DB::table('activity_logs')->count(); }
+     42▕ 
+     43▕     // role matrix over every enumerated content route
+     44▕     public function test_only_research_admin_passes_on_every_admin_content_route(): void {
+  1   tests\Feature\Security\CmsSecurityTest.php:40
+  2   tests\Feature\Security\CmsSecurityTest.php:86
+  Tests:    1 failed, 156 warnings, 1 passed (4636 assertions)
+  Duration: 11.68s
