@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 Route::get('/', [\App\Http\Controllers\PublicController::class, 'home'])->name('home');
 Route::get('/archive', [\App\Http\Controllers\PublicController::class, 'archive'])->name('archive');
+Route::get('/book-of-abstracts', [\App\Http\Controllers\PublicController::class, 'bookOfAbstracts'])->name('book-of-abstracts');
 Route::get('/articles/{id}/pdf', [\App\Http\Controllers\PublicController::class, 'pdf'])->name('article.pdf');
 Route::get('/articles/{id}', [\App\Http\Controllers\PublicController::class, 'articleShow'])->name('article.show');
 Route::get('/pages/{slug}', [\App\Http\Controllers\PublicController::class, 'page'])->name('cms.page');
