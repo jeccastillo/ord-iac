@@ -6,6 +6,10 @@ use Illuminate\Validation\Rule;
 class CmsContentRequest extends FormRequest {
     // Same research_admin active-role rule as the user admin screens.
     public function authorize(): bool { return $this->user()->can('viewAny', User::class); }
+    // Titles are plain text: strip markup so no consumer ever receives it.
+    protected function prepareForValidation(): void {
+        if (is_string($this->input('title'))) $this->merge(['title'=>trim(strip_tags($this->input('title')))]);
+    }
     public function rules(): array {
         $page = $this->route('page'); $issue = $this->route('issue'); $body = ['required','string','max:200000'];
         return match ($this->route()->getName()) {
