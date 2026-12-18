@@ -48,10 +48,22 @@ Route::middleware(['auth','verified'])->group(function () {
     Route::post('/eic/manuscripts/{manuscript}/assign-reviewer', [\App\Http\Controllers\EicController::class,'assignReviewer'])->name('eic.manuscripts.assignReviewer');
     Route::post('/eic/manuscripts/{manuscript}/decide', [\App\Http\Controllers\EicController::class,'decide'])->name('eic.manuscripts.decide');
     Route::post('/eic/manuscripts/{manuscript}/comments', [\App\Http\Controllers\EicController::class,'comments'])->name('eic.manuscripts.comments');
+    $c = \App\Http\Controllers\CopyeditingController::class;
+    Route::get('/eic/copyediting', [$c,'queue'])->name('eic.copyediting.queue');
+    Route::get('/eic/copyediting/{manuscript}', [$c,'show'])->name('eic.copyediting.show');
+    Route::post('/eic/copyediting/{manuscript}/assign', [$c,'assign'])->name('eic.copyediting.assign');
+    Route::post('/eic/copyediting/{manuscript}/checklist', [$c,'checklistUpdate'])->name('eic.copyediting.checklist');
+    Route::post('/eic/copyediting/{manuscript}/publish', [$c,'publish'])->name('eic.copyediting.publish');
+    Route::post('/eic/volumes', [$c,'storeVolume'])->name('eic.volumes.store');
+    Route::post('/eic/issues', [$c,'storeIssue'])->name('eic.issues.store');
+    Route::get('/copyeditor', [$c,'editorQueue'])->name('copyeditor.queue');
+    Route::get('/copyeditor/manuscripts/{manuscript}', [$c,'editorShow'])->name('copyeditor.show');
+    Route::post('/copyeditor/manuscripts/{manuscript}/upload', [$c,'upload'])->name('copyeditor.upload');
+    Route::post('/copyeditor/manuscripts/{manuscript}/language-done', [$c,'languageDone'])->name('copyeditor.languageDone');
     Route::get('/admin/users', [\App\Http\Controllers\AdminController::class,'users'])->name('admin.users');
     Route::get('/admin/activity', [\App\Http\Controllers\AdminController::class,'activity'])->name('admin.activity');
     Route::get('/notifications', [\App\Http\Controllers\NotificationController::class,'index'])->name('notifications');
-    Route::get('/dashboard', function () { return match (session('active_role')) { 'author'=>redirect()->route('author.dashboard'), 'eic'=>redirect()->route('eic.queue'), 'reviewer'=>redirect()->route('reviewer.dashboard'), 'research_admin'=>redirect()->route('admin.users'), default=>abort(403) }; })->name('dashboard');
+    Route::get('/dashboard', function () { return match (session('active_role')) { 'author'=>redirect()->route('author.dashboard'), 'eic'=>redirect()->route('eic.queue'), 'reviewer'=>redirect()->route('reviewer.dashboard'), 'language_editor'=>redirect()->route('copyeditor.queue'),'research_admin'=>redirect()->route('admin.users'), default=>abort(403) }; })->name('dashboard');
 });
 
 Route::middleware('guest')->group(function () {

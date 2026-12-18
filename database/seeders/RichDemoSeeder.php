@@ -28,6 +28,16 @@ class RichDemoSeeder extends Seeder {
                 }
             }
         }
+        $editorRole=\App\Models\Role::firstOrCreate(['slug'=>'language_editor'],['name'=>'Language Editor']);
+        $editor=User::firstOrCreate(['email'=>'language.editor@example.test'],['name'=>'Demo Language Editor','password'=>bcrypt('password'),'email_verified_at'=>now()]);
+        $editor->roles()->syncWithoutDetaching([$editorRole->id]);
+        foreach ([['Demo copyediting accepted','accepted',null],['Demo copyediting in progress','copyediting',$editor->id],['Demo copyediting ready','ready_for_publication',$editor->id]] as [$title,$status,$editorId]) {
+            $paper=Manuscript::firstOrCreate(['title'=>$title],['user_id'=>$author->id,'abstract'=>'A sample abstract for copyediting demonstrations.','keywords'=>['research'],'subject_area'=>'Research','article_type'=>'original_research','status'=>$status,'language_editor_id'=>$editorId,'submitted_at'=>'2024-02-01 08:00:00']);
+            $paper->authors()->firstOrCreate(['position'=>0],['name'=>'Sample Researcher','email'=>null,'affiliation'=>'iACADEMY']);
+            $paper->statusHistory()->firstOrCreate(['to_status'=>'accepted'],['user_id'=>$eic->id,'from_status'=>'under_review']);
+            if ($status === 'copyediting') $paper->files()->firstOrCreate(['kind'=>'copyedited','version'=>1],['uploaded_by'=>$editor->id,'path'=>'seed/rich-demo/2023-1.pdf','original_name'=>'copyedited.pdf','mime_type'=>'application/pdf']);
+            if ($status === 'ready_for_publication') $paper->update(['publication_checklist'=>collect(\App\Models\Manuscript::CHECKLIST)->map(fn () => ['done_by'=>$eic->id,'done_at'=>now()->toISOString()])->all()]);
+        }
         for ($i=1;$i<=6;$i++) $eic->notifications()->firstOrCreate(['id'=>sprintf('10000000-0000-4000-8000-%012d',$i)],['type'=>StatusChanged::class,'data'=>['title'=>sprintf('Demo unread notification %02d',$i),'status'=>'submitted'],'read_at'=>null]);
     }
 }
