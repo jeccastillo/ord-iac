@@ -1,0 +1,215 @@
+
+  [39;41;1m FAIL [39;49;22m[39m Tests\Feature\CopyeditingFlowTest[39m
+  [31;1m⨯[39;22m[90m [39m[90monly eic assigns language editor on accepted manuscript[39m[90m                                                     [39m [90m0.39s[39m  
+  [31;1m⨯[39;22m[90m [39m[90mlanguage editor only reaches assigned manuscripts[39m[90m                                                           [39m [90m0.02s[39m  
+  [31;1m⨯[39;22m[90m [39m[90mcopyedited upload is versioned and validated[39m[90m                                                                [39m [90m0.11s[39m  
+  [31;1m⨯[39;22m[90m [39m[90mchecklist ownership and automatic ready for publication[39m[90m                                                     [39m [90m0.02s[39m  
+  [31;1m⨯[39;22m[90m [39m[90mpublish preconditions irreversibility and neutral notices[39m[90m                                                   [39m [90m0.06s[39m  
+  [31;1m⨯[39;22m[90m [39m[90mfuture publish date stays hidden and non eic cannot publish[39m[90m                                                 [39m [90m0.02s[39m  
+  [31;1m⨯[39;22m[90m [39m[90meic creates volume and issue with unique numbers[39m[90m                                                            [39m [90m0.02s[39m  
+  [31;1m⨯[39;22m[90m [39m[90meic queue lists accepted and copyediting[39m[90m                                                                    [39m [90m0.02s[39m  
+
+  [39;41;1m FAIL [39;49;22m[39m Tests\Feature\CopyeditingPolicyTest[39m
+  [31;1m⨯[39;22m[90m [39m[90mcopyedit ability is limited to assigned language editor[39m[90m                                                     [39m [90m0.02s[39m  
+  [31;1m⨯[39;22m[90m [39m[90mlanguage editor file rules[39m[90m                                                                                  [39m [90m0.02s[39m  
+  [31;1m⨯[39;22m[90m [39m[90mpublished notice is neutral and reaches authors and completed reviewers once[39m[90m                                [39m [90m0.02s[39m  
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\CopyeditingFlowTest[22m [90m>[39m only eic assigns language editor on accepted manuscript                  
+[39;1m  Expected response status code [403] but received 404.
+Failed asserting that 404 is identical to 403.[39;22m
+
+  at [32mtests\Feature\CopyeditingFlowTest.php[39m:[32m18[39m
+     14▕     private function as(User $u,string $role): static { $this->actingAs($u)->withSession(['active_role'=>$role]); return $this; }
+     15▕     public function test_only_eic_assigns_language_editor_on_accepted_manuscript(): void {
+     16▕         $eic=$this->makeUser('eic'); $le=$this->makeUser('language_editor'); $author=$this->makeUser('author'); $reviewer=$this->makeUser('reviewer');
+     17▕         $m=Manuscript::factory()->create(['status'=>'accepted']);
+  ➜  18▕         $this->as($author,'author')->post("/eic/copyediting/{$m->id}/assign",['language_editor_id'=>$le->id])->assertForbidden();
+     19▕         $this->as($eic,'eic')->post("/eic/copyediting/{$m->id}/assign",['language_editor_id'=>$reviewer->id])->assertSessionHasErrors('language_editor_id');
+     20▕         $this->post("/eic/copyediting/{$m->id}/assign",['language_editor_id'=>$le->id])->assertRedirect();
+     21▕         $m->refresh(); $this->assertSame('copyediting',$m->status->value); $this->assertSame($le->id,$m->language_editor_id);
+     22▕         $this->assertDatabaseHas('status_history',['submission_id'=>$m->id,'to_status'=>'copyediting']); $this->assertDatabaseHas('activity_logs',['submission_id'=>$m->id,'action'=>'copyeditor_assigned']);
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\CopyeditingFlowTest[22m [90m>[39m language editor only reaches assigned manuscripts      [41;1m QueryException [49;22m  
+[39;1m  SQLSTATE[HY000]: General error: 1 table manuscripts has no column named language_editor_id (Connection: sqlite, Database: :memory:, SQL: insert into "manuscripts" ("user_id", "title", "abstract", "keywords", "subject_area", "status", "language_editor_id", "updated_at", "created_at") values (3, Laboriosam quo accusantium soluta labore., Quia voluptatum tempore suscipit esse qui sed tempora est. Vero facere error odit voluptatum porro laudantium. Incidunt eaque animi aperiam laborum architecto aut. Inventore commodi tempore et minima ipsum., ["research"], Research, copyediting, 1, 2026-12-18 23:25:33, 2026-12-18 23:25:33))[39;22m
+
+  at [32mC:\xampp8\htdocs\ord-portal\vendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m838[39m
+    834▕             $exceptionType = $this->isUniqueConstraintError($e)
+    835▕                 ? UniqueConstraintViolationException::class
+    836▕                 : QueryException::class;
+    837▕ 
+  ➜ 838▕             throw new $exceptionType(
+    839▕                 $this->getNameWithReadWriteType(),
+    840▕                 $query,
+    841▕                 $this->prepareBindings($bindings),
+    842▕                 $e,
+
+  [33m1   [39m[39;1mC:\xampp8\htdocs\ord-portal\vendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m838[39;22m
+
+  [33m2   [39m[39;1mC:\xampp8\htdocs\ord-portal\vendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m578[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("SQLSTATE[HY000]: General error: 1 table manuscripts has no column named language_editor_id")[39m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\CopyeditingFlowTest[22m [90m>[39m copyedited upload is versioned and validated           [41;1m QueryException [49;22m  
+[39;1m  SQLSTATE[HY000]: General error: 1 table manuscripts has no column named language_editor_id (Connection: sqlite, Database: :memory:, SQL: insert into "manuscripts" ("user_id", "title", "abstract", "keywords", "subject_area", "status", "language_editor_id", "updated_at", "created_at") values (2, Autem perferendis exercitationem eaque et eos., Quaerat culpa enim enim eius iste aut optio. Iure occaecati odit ab., ["research"], Research, copyediting, 1, 2026-12-18 23:25:33, 2026-12-18 23:25:33))[39;22m
+
+  at [32mC:\xampp8\htdocs\ord-portal\vendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m838[39m
+    834▕             $exceptionType = $this->isUniqueConstraintError($e)
+    835▕                 ? UniqueConstraintViolationException::class
+    836▕                 : QueryException::class;
+    837▕ 
+  ➜ 838▕             throw new $exceptionType(
+    839▕                 $this->getNameWithReadWriteType(),
+    840▕                 $query,
+    841▕                 $this->prepareBindings($bindings),
+    842▕                 $e,
+
+  [33m1   [39m[39;1mC:\xampp8\htdocs\ord-portal\vendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m838[39;22m
+
+  [33m2   [39m[39;1mC:\xampp8\htdocs\ord-portal\vendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m578[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("SQLSTATE[HY000]: General error: 1 table manuscripts has no column named language_editor_id")[39m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\CopyeditingFlowTest[22m [90m>[39m checklist ownership and automatic ready for publicati… [41;1m QueryException [49;22m  
+[39;1m  SQLSTATE[HY000]: General error: 1 table manuscripts has no column named language_editor_id (Connection: sqlite, Database: :memory:, SQL: insert into "manuscripts" ("user_id", "title", "abstract", "keywords", "subject_area", "status", "language_editor_id", "updated_at", "created_at") values (4, Dicta aut consequatur voluptate deleniti nulla ut nam., Sequi sequi voluptatem suscipit ipsa temporibus aut. Ut in architecto veritatis laboriosam maiores labore. Magni qui est quisquam quae fugit est amet. Repellat est eum nisi., ["research"], Research, copyediting, 2, 2026-12-18 23:25:33, 2026-12-18 23:25:33))[39;22m
+
+  at [32mC:\xampp8\htdocs\ord-portal\vendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m838[39m
+    834▕             $exceptionType = $this->isUniqueConstraintError($e)
+    835▕                 ? UniqueConstraintViolationException::class
+    836▕                 : QueryException::class;
+    837▕ 
+  ➜ 838▕             throw new $exceptionType(
+    839▕                 $this->getNameWithReadWriteType(),
+    840▕                 $query,
+    841▕                 $this->prepareBindings($bindings),
+    842▕                 $e,
+
+  [33m1   [39m[39;1mC:\xampp8\htdocs\ord-portal\vendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m838[39;22m
+
+  [33m2   [39m[39;1mC:\xampp8\htdocs\ord-portal\vendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m578[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("SQLSTATE[HY000]: General error: 1 table manuscripts has no column named language_editor_id")[39m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\CopyeditingFlowTest[22m [90m>[39m publish preconditions irreversibility and neutral notices                
+[39;1m  Session is missing expected key [errors].
+Failed asserting that false is true.[39;22m
+
+  at [32mtests\Feature\CopyeditingFlowTest.php[39m:[32m69[39m
+     65▕         Storage::fake('local'); Notification::fake(); [$eic,$m,$issue]=$this->ready();
+     66▕         $reviewer=$this->makeUser('reviewer'); ReviewAssignment::factory()->create(['submission_id'=>$m->id,'reviewer_id'=>$reviewer->id,'completed_at'=>now()]);
+     67▕         $pdf=fn ()=>UploadedFile::fake()->create('final.pdf',10,'application/pdf'); $base=['issue_id'=>$issue->id,'pages'=>'1-9','published_at'=>now()->subDay()->format('Y-m-d'),'final_pdf'=>$pdf()];
+     68▕         $url="/eic/copyediting/{$m->id}/publish"; $this->as($eic,'eic');
+  ➜  69▕         foreach (['issue_id','pages','published_at','final_pdf'] as $k) { $p=$base; unset($p[$k]); $this->post($url,$p)->assertSessionHasErrors($k); }
+     70▕         $this->post($url,['final_pdf'=>UploadedFile::fake()->create('f.pdf',10,'text/plain')]+$base)->assertSessionHasErrors('final_pdf');
+     71▕         $this->post($url,['issue_id'=>9999]+$base)->assertSessionHasErrors('issue_id');
+     72▕         $this->assertSame('ready_for_publication',$m->fresh()->status->value);
+     73▕         $notReady=Manuscript::factory()->create(['status'=>'copyediting']); $this->post("/eic/copyediting/{$notReady->id}/publish",$base)->assertStatus(422);
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\CopyeditingFlowTest[22m [90m>[39m future publish date stays hidden and non eic cannot publish              
+[39;1m  Expected response status code [403] but received 404.
+Failed asserting that 404 is identical to 403.[39;22m
+
+  at [32mtests\Feature\CopyeditingFlowTest.php[39m:[32m84[39m
+     80▕     }
+     81▕     public function test_future_publish_date_stays_hidden_and_non_eic_cannot_publish(): void {
+     82▕         Storage::fake('local'); Notification::fake(); [$eic,$m,$issue]=$this->ready();
+     83▕         $body=['issue_id'=>$issue->id,'pages'=>'3-4','published_at'=>now()->addDays(5)->format('Y-m-d'),'final_pdf'=>UploadedFile::fake()->create('final.pdf',10,'application/pdf')];
+  ➜  84▕         $this->as($this->makeUser('author'),'author')->post("/eic/copyediting/{$m->id}/publish",$body)->assertForbidden();
+     85▕         $this->as($eic,'eic')->post("/eic/copyediting/{$m->id}/publish",$body)->assertRedirect();
+     86▕         $this->get('/logout'); $this->app['auth']->forgetGuards(); $this->flushSession();
+     87▕         $this->get("/articles/{$m->id}")->assertNotFound();
+     88▕     }
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\CopyeditingFlowTest[22m [90m>[39m eic creates volume and issue with unique numbers                         
+[39;1m  Expected response status code [201, 301, 302, 303, 307, 308] but received 404.
+Failed asserting that false is true.[39;22m
+
+  at [32mtests\Feature\CopyeditingFlowTest.php[39m:[32m91[39m
+     87▕         $this->get("/articles/{$m->id}")->assertNotFound();
+     88▕     }
+     89▕     public function test_eic_creates_volume_and_issue_with_unique_numbers(): void {
+     90▕         $eic=$this->makeUser('eic'); $this->as($eic,'eic');
+  ➜  91▕         $this->post('/eic/volumes',['number'=>7,'year'=>2027])->assertRedirect(); $this->post('/eic/volumes',['number'=>7,'year'=>2027])->assertSessionHasErrors('number');
+     92▕         $v=Volume::where('number',7)->firstOrFail();
+     93▕         $this->post('/eic/issues',['volume_id'=>$v->id,'number'=>1,'year'=>2027])->assertRedirect(); $this->post('/eic/issues',['volume_id'=>$v->id,'number'=>1,'year'=>2027])->assertSessionHasErrors('number');
+     94▕         $this->as($this->makeUser('author'),'author')->post('/eic/volumes',['number'=>8,'year'=>2028])->assertForbidden();
+     95▕     }
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\CopyeditingFlowTest[22m [90m>[39m eic queue lists accepted and copyediting                                 
+[39;1m  Expected response status code [200] but received 404.
+Failed asserting that 404 is identical to 200.[39;22m
+
+  at [32mtests\Feature\CopyeditingFlowTest.php[39m:[32m98[39m
+     94▕         $this->as($this->makeUser('author'),'author')->post('/eic/volumes',['number'=>8,'year'=>2028])->assertForbidden();
+     95▕     }
+     96▕     public function test_eic_queue_lists_accepted_and_copyediting(): void {
+     97▕         $eic=$this->makeUser('eic'); $this->makeUser('language_editor'); Manuscript::factory()->create(['status'=>'accepted']); Manuscript::factory()->create(['status'=>'submitted']);
+  ➜  98▕         $this->as($eic,'eic')->get('/eic/copyediting')->assertOk()->assertInertia(fn (Assert $p)=>$p->component('Eic/CopyeditingQueue')->has('items',1)->has('editors',1));
+     99▕     }
+    100▕ }
+    101▕
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\CopyeditingPolicyTest[22m [90m>[39m copyedit ability is limited to assigned language ed… [41;1m QueryException [49;22m  
+[39;1m  SQLSTATE[HY000]: General error: 1 table manuscripts has no column named language_editor_id (Connection: sqlite, Database: :memory:, SQL: insert into "manuscripts" ("user_id", "title", "abstract", "keywords", "subject_area", "status", "language_editor_id", "updated_at", "created_at") values (4, Ut rerum perspiciatis deserunt deserunt autem., Laboriosam culpa sequi quam voluptate aut voluptas. Molestiae sit ipsum id laboriosam sunt et. Amet recusandae neque qui illum. Dolores harum accusamus voluptatem voluptatum fuga nesciunt est iure., ["research"], Research, copyediting, 1, 2026-12-18 23:25:33, 2026-12-18 23:25:33))[39;22m
+
+  at [32mC:\xampp8\htdocs\ord-portal\vendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m838[39m
+    834▕             $exceptionType = $this->isUniqueConstraintError($e)
+    835▕                 ? UniqueConstraintViolationException::class
+    836▕                 : QueryException::class;
+    837▕ 
+  ➜ 838▕             throw new $exceptionType(
+    839▕                 $this->getNameWithReadWriteType(),
+    840▕                 $query,
+    841▕                 $this->prepareBindings($bindings),
+    842▕                 $e,
+
+  [33m1   [39m[39;1mC:\xampp8\htdocs\ord-portal\vendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m838[39;22m
+
+  [33m2   [39m[39;1mC:\xampp8\htdocs\ord-portal\vendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m578[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("SQLSTATE[HY000]: General error: 1 table manuscripts has no column named language_editor_id")[39m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\CopyeditingPolicyTest[22m [90m>[39m language editor file rules                           [41;1m QueryException [49;22m  
+[39;1m  SQLSTATE[HY000]: General error: 1 table manuscripts has no column named language_editor_id (Connection: sqlite, Database: :memory:, SQL: insert into "manuscripts" ("user_id", "title", "abstract", "keywords", "subject_area", "status", "language_editor_id", "updated_at", "created_at") values (4, Deserunt dolorem consectetur numquam sit voluptas perspiciatis., Laudantium officiis dolor ut. Laudantium illo maxime eos aut ut adipisci. Accusamus sed dolorum vero est voluptas. Rem rerum vitae possimus placeat error nam autem. Eligendi hic sed amet inventore tempora sequi., ["research"], Research, copyediting, 1, 2026-12-18 23:25:33, 2026-12-18 23:25:33))[39;22m
+
+  at [32mC:\xampp8\htdocs\ord-portal\vendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m838[39m
+    834▕             $exceptionType = $this->isUniqueConstraintError($e)
+    835▕                 ? UniqueConstraintViolationException::class
+    836▕                 : QueryException::class;
+    837▕ 
+  ➜ 838▕             throw new $exceptionType(
+    839▕                 $this->getNameWithReadWriteType(),
+    840▕                 $query,
+    841▕                 $this->prepareBindings($bindings),
+    842▕                 $e,
+
+  [33m1   [39m[39;1mC:\xampp8\htdocs\ord-portal\vendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m838[39;22m
+
+  [33m2   [39m[39;1mC:\xampp8\htdocs\ord-portal\vendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m578[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("SQLSTATE[HY000]: General error: 1 table manuscripts has no column named language_editor_id")[39m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\CopyeditingPolicyTest[22m [90m>[39m published notice is neutral and reaches authors and complete… [41;1m Error [49;22m  
+[39;1m  Call to undefined method App\Services\Notifier::published()[39;22m
+
+  at [32mtests\Feature\CopyeditingPolicyTest.php[39m:[32m40[39m
+     36▕         $author=$this->makeUser('author'); $done=$this->makeUser('reviewer'); $pending=$this->makeUser('reviewer');
+     37▕         $m=Manuscript::factory()->create(['user_id'=>$author->id,'status'=>'published','title'=>'Secret Title']);
+     38▕         ReviewAssignment::factory()->create(['submission_id'=>$m->id,'reviewer_id'=>$done->id,'completed_at'=>now()]);
+     39▕         ReviewAssignment::factory()->create(['submission_id'=>$m->id,'reviewer_id'=>$pending->id,'completed_at'=>null]);
+  ➜  40▕         app(Notifier::class)->published($m);
+     41▕         Notification::assertSentToTimes($author,Published::class,1); Notification::assertSentToTimes($done,Published::class,1); Notification::assertNotSentTo($pending,Published::class);
+     42▕         $n=new Published($m->id); $blob=json_encode($n->toArray($author)).$n->toMail($author)->render();
+     43▕         foreach ([$author->name,$done->name,$pending->name,'Secret Title'] as $leak) $this->assertStringNotContainsString((string) $leak,(string) $blob);
+     44▕     }
+
+  [33m1   [39m[39;1mtests\Feature\CopyeditingPolicyTest.php[39;22m:[39;1m40[39;22m
+
+
+  [90mTests:[39m    [31;1m11 failed[39;22m[90m (5 assertions)[39m
+  [90mDuration:[39m [39m0.92s[39m
+
