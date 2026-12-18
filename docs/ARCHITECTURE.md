@@ -96,7 +96,7 @@ Reviewer/Review additionally receives `comments[{id,body,visibility,created_at,u
 - `Reviewer/Dashboard.metrics.average_turnaround_days` is the mean elapsed days from acceptance (or assignment creation when acceptance is absent) to completion for that reviewer, rounded to one decimal, or null when no completed assignments have valid dates. EIC reviewer suggestions use the same calculation.
 
 
-## Phase 3 props (pending Architect approval)
+## Phase 3 props (approved by Architect 2026-12-19)
 
 All routes require `auth` + `verified`; role is the session `active_role`; checks go through policies. Status moves only through `StatusTransition`; every change writes `activity_logs` and `status_history`. Pages `Eic/CopyeditingQueue`, `Eic/Publish`, `Copyeditor/Queue`, `Copyeditor/Manuscript` are built in 03-04.
 
