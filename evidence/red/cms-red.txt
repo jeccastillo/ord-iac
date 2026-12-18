@@ -1,0 +1,195 @@
+
+   FAIL  Tests\Feature\BookOfAbstractsTest
+  ⨯ lists only published articles grouped newest first without private data                                      0.82s  
+  ⨯ page is public                                                                                               0.02s  
+
+   FAIL  Tests\Feature\CmsAdminTest
+  ⨯ every other role gets 403 on every cms route                                                                 0.07s  
+  ⨯ admin role is required even if user holds it but is acting as another                                        0.02s  
+  ⨯ content overview props                                                                                       0.02s  
+  ⨯ page crud is sanitized validated and logged                                                                  0.02s  
+  ! unsanitized output is still clean for legacy rows → file_get_contents(C:\Users\Jec\AppData\Local\Temp\redwt… 0.11s  
+  ⨯ page slug validation                                                                                         0.03s  
+  ⨯ seeded nav pages cannot be deleted or renamed                                                                0.02s  
+  ⨯ news crud sanitized and logged                                                                               0.02s  
+  ⨯ activity crud appears on home                                                                                0.02s  
+  ⨯ volumes and issues                                                                                           0.02s  
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\BookOfAbstractsTest > lists only published articles grouped newest first without private da…   
+  Expected response status code [200] but received 404.
+Failed asserting that 404 is identical to 200.
+
+  at tests\Feature\BookOfAbstractsTest.php:18
+     14▕         $this->paper($old,['title'=>'Old paper']); $a=$this->paper($new,['title'=>'New paper']);
+     15▕         foreach (['draft','copyediting','ready_for_publication','accepted','submitted'] as $s) $this->paper($new,['title'=>'Hidden '.$s,'status'=>$s]);
+     16▕         $this->paper($new,['title'=>'Hidden future','published_at'=>now()->addDay()]);
+     17▕         $empty=Issue::factory()->create(['volume_id'=>$v2->id,'number'=>2,'year'=>2025]); $this->paper($empty,['title'=>'Hidden null','status'=>'accepted']);
+  ➜  18▕         $res=$this->get('/book-of-abstracts')->assertOk()->assertInertia(fn (Assert $p)=>$p->component('Public/BookOfAbstracts')->has('issues',2)
+     19▕             ->where('issues.0.volume',2)->where('issues.0.year',2025)->where('issues.1.volume',1)
+     20▕             ->has('issues.0.articles',1,fn ($x)=>$x->where('id',$a->id)->where('title','New paper')->hasAll(['abstract','keywords','authors.0.name','authors.0.affiliation'])->missing('doi')->etc()));
+     21▕         $json=json_encode($res->viewData('page')['props']);
+     22▕         $this->assertStringNotContainsString('Hidden',$json);
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\BookOfAbstractsTest > page is public                                                           
+  Expected response status code [200] but received 404.
+Failed asserting that 404 is identical to 200.
+
+  at tests\Feature\BookOfAbstractsTest.php:25
+     21▕         $json=json_encode($res->viewData('page')['props']);
+     22▕         $this->assertStringNotContainsString('Hidden',$json);
+     23▕         foreach (['secret-author','@example.test','published_pdf','"path"','"email"','reviewer','language_editor'] as $leak) $this->assertStringNotContainsString($leak,$json);
+     24▕     }
+  ➜  25▕     public function test_page_is_public(): void { $this->get('/book-of-abstracts')->assertOk(); }
+     26▕ }
+     27▕
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\CmsAdminTest > every other role gets 403 on every cms route                                    
+  Expected response status code [403] but received 404.
+Failed asserting that 404 is identical to 403.
+
+  at tests\Feature\CmsAdminTest.php:17
+     13▕     public function test_every_other_role_gets_403_on_every_cms_route(): void {
+     14▕         $page=CmsPage::factory()->create(); $news=News::factory()->create(); $issue=Issue::factory()->create();
+     15▕         foreach (['author','reviewer','eic','language_editor','pi','evaluator','director'] as $role) {
+     16▕             $t=$this->as($role);
+  ➜  17▕             foreach (['/admin/content','/admin/pages','/admin/pages/'.$page->id,'/admin/news','/admin/news/'.$news->id,'/admin/activities'] as $uri) $t->get($uri)->assertForbidden();
+     18▕             foreach (['/admin/pages','/admin/news','/admin/activities','/admin/volumes','/admin/issues'] as $uri) $t->post($uri,['title'=>'x'])->assertForbidden();
+     19▕             $t->put('/admin/pages/'.$page->id,['title'=>'x'])->assertForbidden();
+     20▕             $t->delete('/admin/pages/'.$page->id)->assertForbidden();
+     21▕             $t->put('/admin/news/'.$news->id,['title'=>'x'])->assertForbidden();
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\CmsAdminTest > admin role is required even if user holds it but is acting as another           
+  Expected response status code [403] but received 404.
+Failed asserting that 404 is identical to 403.
+
+  at tests\Feature\CmsAdminTest.php:29
+     25▕         $this->assertDatabaseCount('volumes',1);
+     26▕     }
+     27▕     public function test_admin_role_is_required_even_if_user_holds_it_but_is_acting_as_another(): void {
+     28▕         $u=User::factory()->create(); foreach (['research_admin','author'] as $r) $u->roles()->attach(Role::firstOrCreate(['slug'=>$r],['name'=>$r]));
+  ➜  29▕         $this->actingAs($u)->withSession(['active_role'=>'author'])->get('/admin/content')->assertForbidden();
+     30▕     }
+     31▕     public function test_content_overview_props(): void {
+     32▕         CmsPage::factory()->create(['slug'=>'plain-page']); CmsPage::factory()->create(['slug'=>'activity-one']); News::factory()->create();
+     33▕         $issue=Issue::factory()->create();
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\CmsAdminTest > content overview props                                                          
+  Expected response status code [200] but received 404.
+Failed asserting that 404 is identical to 200.
+
+  at tests\Feature\CmsAdminTest.php:34
+     30▕     }
+     31▕     public function test_content_overview_props(): void {
+     32▕         CmsPage::factory()->create(['slug'=>'plain-page']); CmsPage::factory()->create(['slug'=>'activity-one']); News::factory()->create();
+     33▕         $issue=Issue::factory()->create();
+  ➜  34▕         $this->as('research_admin')->get('/admin/content')->assertOk()->assertInertia(fn (Assert $p)=>$p->component('Admin/Content')
+     35▕             ->has('pages',1,fn ($x)=>$x->hasAll(['id','title','slug','updated_at']))->has('news',1,fn ($x)=>$x->hasAll(['id','title','published_at']))
+     36▕             ->has('activities',1)->has('issues',1,fn ($x)=>$x->hasAll(['id','label','year','articles_count'])->where('id',$issue->id)->etc())->has('volumes',1));
+     37▕     }
+     38▕     public function test_page_crud_is_sanitized_validated_and_logged(): void {
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\CmsAdminTest > page crud is sanitized validated and logged                                     
+  Expected response status code [201, 301, 302, 303, 307, 308] but received 404.
+Failed asserting that false is true.
+
+  at tests\Feature\CmsAdminTest.php:40
+     36▕             ->has('activities',1)->has('issues',1,fn ($x)=>$x->hasAll(['id','label','year','articles_count'])->where('id',$issue->id)->etc())->has('volumes',1));
+     37▕     }
+     38▕     public function test_page_crud_is_sanitized_validated_and_logged(): void {
+     39▕         $t=$this->as('research_admin');
+  ➜  40▕         $t->post('/admin/pages',['title'=>'Policy','slug'=>'policy','body'=>self::HOSTILE])->assertRedirect();
+     41▕         $page=CmsPage::where('slug','policy')->firstOrFail(); $this->assertClean($page->body);
+     42▕         $t->get('/admin/pages/'.$page->id)->assertInertia(fn (Assert $p)=>$p->component('Admin/PageEdit')->where('page.id',$page->id)->has('page.body')->has('page.slug')->has('page.title'));
+     43▕         $t->put('/admin/pages/'.$page->id,['title'=>'Policy 2','slug'=>'policy','body'=>self::HOSTILE.'<p>more</p>'])->assertRedirect();
+     44▕         $this->assertSame('Policy 2',$page->fresh()->title); $this->assertClean($page->fresh()->body);
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\CmsAdminTest > page slug validation                                                            
+  Session is missing expected key [errors].
+Failed asserting that false is true.
+
+  at tests\Feature\CmsAdminTest.php:58
+     54▕         $this->get('/pages/legacy')->assertInertia(fn (Assert $p)=>$p->where('page.body',fn ($b)=>!preg_match('/<script|onclick|onmouseover|javascript:|<iframe|<img/i',$b)));
+     55▕     }
+     56▕     public function test_page_slug_validation(): void {
+     57▕         CmsPage::factory()->create(['slug'=>'taken']); $t=$this->as('research_admin');
+  ➜  58▕         $t->post('/admin/pages',['title'=>'A','slug'=>'taken','body'=>'x'])->assertSessionHasErrors('slug');
+     59▕         foreach (['Bad Slug','UPPER','a_b','activity-x','../x',''] as $s) $t->post('/admin/pages',['title'=>'A','slug'=>$s,'body'=>'x'])->assertSessionHasErrors('slug');
+     60▕         $t->post('/admin/pages',['title'=>'','slug'=>'ok','body'=>''])->assertSessionHasErrors(['title','body']);
+     61▕         $this->assertDatabaseMissing('cms_pages',['slug'=>'ok']);
+     62▕     }
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\CmsAdminTest > seeded nav pages cannot be deleted or renamed                           Error   
+  Undefined constant App\Models\CmsPage::PROTECTED_SLUGS
+
+  at tests\Feature\CmsAdminTest.php:65
+     61▕         $this->assertDatabaseMissing('cms_pages',['slug'=>'ok']);
+     62▕     }
+     63▕     public function test_seeded_nav_pages_cannot_be_deleted_or_renamed(): void {
+     64▕         $t=$this->as('research_admin');
+  ➜  65▕         foreach (CmsPage::PROTECTED_SLUGS as $slug) { $p=CmsPage::factory()->create(['slug'=>$slug]); $t->delete('/admin/pages/'.$p->id)->assertForbidden(); $this->assertModelExists($p); }
+     66▕         $p=CmsPage::whereSlug('about-us')->first();
+     67▕         $t->put('/admin/pages/'.$p->id,['title'=>'About','slug'=>'about','body'=>'x'])->assertSessionHasErrors('slug'); $this->assertSame('about-us',$p->fresh()->slug);
+     68▕         $t->put('/admin/pages/'.$p->id,['title'=>'About new','slug'=>'about-us','body'=>'<p>x</p>'])->assertSessionHasNoErrors(); $this->assertSame('About new',$p->fresh()->title);
+     69▕     }
+
+  1   tests\Feature\CmsAdminTest.php:65
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\CmsAdminTest > news crud sanitized and logged                                                  
+  Expected response status code [201, 301, 302, 303, 307, 308] but received 404.
+Failed asserting that false is true.
+
+  at tests\Feature\CmsAdminTest.php:72
+     68▕         $t->put('/admin/pages/'.$p->id,['title'=>'About new','slug'=>'about-us','body'=>'<p>x</p>'])->assertSessionHasNoErrors(); $this->assertSame('About new',$p->fresh()->title);
+     69▕     }
+     70▕     public function test_news_crud_sanitized_and_logged(): void {
+     71▕         $t=$this->as('research_admin');
+  ➜  72▕         $t->post('/admin/news',['title'=>'N','excerpt'=>'<b>Short</b>','body'=>self::HOSTILE,'published_at'=>'2025-01-01 10:00:00'])->assertRedirect();
+     73▕         $n=News::firstOrFail(); $this->assertClean($n->body); $this->assertSame('Short',$n->excerpt);
+     74▕         $t->get('/admin/news/'.$n->id)->assertInertia(fn (Assert $p)=>$p->component('Admin/NewsEdit')->where('news.id',$n->id)->hasAll(['news.title','news.excerpt','news.body','news.published_at']));
+     75▕         $t->put('/admin/news/'.$n->id,['title'=>'N2','excerpt'=>'e','body'=>self::HOSTILE,'published_at'=>null])->assertRedirect(); $this->assertNull($n->fresh()->published_at); $this->assertClean($n->fresh()->body);
+     76▕         $t->post('/admin/news',['title'=>'N','excerpt'=>'e','body'=>'b','published_at'=>'not a date'])->assertSessionHasErrors('published_at');
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\CmsAdminTest > activity crud appears on home                                                   
+  Expected response status code [201, 301, 302, 303, 307, 308] but received 404.
+Failed asserting that false is true.
+
+  at tests\Feature\CmsAdminTest.php:83
+     79▕         $this->assertStringNotContainsString('alert',json_encode(ActivityLog::all()->toArray()));
+     80▕     }
+     81▕     public function test_activity_crud_appears_on_home(): void {
+     82▕         $t=$this->as('research_admin');
+  ➜  83▕         $t->post('/admin/activities',['title'=>'Open day','body'=>self::HOSTILE])->assertRedirect();
+     84▕         $a=CmsPage::where('slug','like','activity-%')->firstOrFail(); $this->assertClean($a->body);
+     85▕         $t->get('/admin/activities/'.$a->id)->assertInertia(fn (Assert $p)=>$p->component('Admin/ActivityEdit')->where('activity.id',$a->id)->hasAll(['activity.title','activity.body']));
+     86▕         $t->put('/admin/activities/'.$a->id,['title'=>'Open day 2','body'=>'<p>Hi</p>'])->assertRedirect(); $this->assertSame('activity-',substr($a->fresh()->slug,0,9));
+     87▕         $this->get('/')->assertInertia(fn (Assert $p)=>$p->where('activities.0.title','Open day 2'));
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\CmsAdminTest > volumes and issues                                                              
+  Expected response status code [201, 301, 302, 303, 307, 308] but received 404.
+Failed asserting that false is true.
+
+  at tests\Feature\CmsAdminTest.php:94
+     90▕         foreach (['activity_created','activity_updated','activity_deleted'] as $x) $this->assertDatabaseHas('activity_logs',['action'=>$x]);
+     91▕     }
+     92▕     public function test_volumes_and_issues(): void {
+     93▕         $t=$this->as('research_admin');
+  ➜  94▕         $t->post('/admin/volumes',['number'=>3,'year'=>2025])->assertRedirect(); $v=Volume::firstOrFail();
+     95▕         $t->post('/admin/volumes',['number'=>3,'year'=>2026])->assertSessionHasErrors('number');
+     96▕         $t->post('/admin/issues',['volume_id'=>$v->id,'number'=>1,'year'=>2025])->assertRedirect(); $i=Issue::firstOrFail();
+     97▕         $t->post('/admin/issues',['volume_id'=>$v->id,'number'=>1,'year'=>2025])->assertSessionHasErrors('number');
+     98▕         $t->post('/admin/issues',['volume_id'=>999,'number'=>2,'year'=>2025])->assertSessionHasErrors('volume_id');
+
+
+  Tests:    11 failed, 1 warning (18 assertions)
+  Duration: 1.65s
+
