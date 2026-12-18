@@ -127,7 +127,7 @@ File access: the assigned language editor may view kinds `identified`, `response
 Notices: on publish, the submitting author, co-authors with accounts and reviewers with a completed review each get one `Published` notification (database + mail). Payload is `{title:"Article published",status,manuscript_id,message,url}` with a fixed neutral message and the public article link; no names, titles or comments.
 `/dashboard` sends `language_editor` to `/copyeditor`.
 
-## Phase 3 props: CMS and Book of Abstracts, plan 03-02 (pending Architect approval)
+## Phase 3 props: CMS and Book of Abstracts, plan 03-02 (approved by Architect 2026-12-19)
 
 Active role `research_admin` only (policy `User::viewAny`); every other role gets 403. All HTML bodies pass `HtmlSanitizer` on save, and pages are sanitized again on public output. Writes validate through `CmsContentRequest` and write `activity_logs` with ids only (never request bodies). Activities are `cms_pages` rows whose slug starts with `activity-` (as Home already reads them); regular pages cannot use that prefix. The nine seeded nav slugs cannot be deleted or renamed.
 
