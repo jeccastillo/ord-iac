@@ -15,7 +15,7 @@ class RouteAuditTest extends TestCase
     protected function tearDown(): void { if ($this->diskRoot) (new \Illuminate\Filesystem\Filesystem)->deleteDirectory($this->diskRoot); parent::tearDown(); }
     private function user(string $role): User { $u=User::factory()->create(); $u->roles()->attach(Role::firstOrCreate(['slug'=>$role],['name'=>$role])); return $u; }
     private function pdf(): UploadedFile { return UploadedFile::fake()->createWithContent('paper.pdf', "%PDF-1.4\n%%EOF"); }
-    public static function routes(): array { return array_combine($x=['login','register','logout','email/verification-notification','role/switch','reviewer/assignments/{assignment}','author/manuscripts','author/manuscripts/drafts','author/manuscripts/{manuscript}/draft','author/manuscripts/{manuscript}/revise','eic/manuscripts/{manuscript}/desk-decision','eic/manuscripts/{manuscript}/assign-reviewer','eic/manuscripts/{manuscript}/decide','eic/manuscripts/{manuscript}/comments','forgot-password','reset-password'], array_map(fn ($v)=>[$v],$x)); }
+    public static function routes(): array { return array_combine($x=['login','register','logout','email/verification-notification','role/switch','reviewer/assignments/{assignment}','author/manuscripts','author/manuscripts/drafts','author/manuscripts/{manuscript}/draft','author/manuscripts/{manuscript}/revise','eic/manuscripts/{manuscript}/desk-decision','eic/manuscripts/{manuscript}/assign-reviewer','eic/manuscripts/{manuscript}/decide','eic/manuscripts/{manuscript}/comments','eic/copyediting/{manuscript}/assign','eic/copyediting/{manuscript}/checklist','eic/copyediting/{manuscript}/publish','eic/volumes','eic/issues','copyeditor/manuscripts/{manuscript}/upload','copyeditor/manuscripts/{manuscript}/language-done','forgot-password','reset-password'], array_map(fn ($v)=>[$v],$x)); }
     public function test_mutating_route_inventory_is_complete(): void {
         $actual=collect(Route::getRoutes())->filter(fn ($r)=>count(array_intersect($r->methods(),['POST','PUT','PATCH','DELETE'])) && in_array('web',$r->gatherMiddleware(),true) && !str_starts_with($r->uri(),'storage/'))->map(fn ($r)=>$r->uri())->sort()->values()->all();
         $expected=array_keys(self::routes()); sort($expected); $this->assertSame($expected,$actual);
@@ -24,8 +24,8 @@ class RouteAuditTest extends TestCase
     public function test_each_successful_state_change_writes_an_activity_log(string $route): void {
         Notification::fake();
         $this->diskRoot=sys_get_temp_dir().DIRECTORY_SEPARATOR.'ord-audit-'.bin2hex(random_bytes(8)); Storage::set('local', Storage::build(['driver'=>'local','root'=>$this->diskRoot,'throw'=>true]));
-        $author=$this->user('author'); $eic=$this->user('eic'); $reviewer=$this->user('reviewer');
-        $paper=Manuscript::factory()->create(['user_id'=>$author->id,'status'=>match($route) {'author/manuscripts/{manuscript}/draft'=>'draft','author/manuscripts/{manuscript}/revise'=>'minor_revisions','eic/manuscripts/{manuscript}/desk-decision'=>'submitted','eic/manuscripts/{manuscript}/assign-reviewer'=>'awaiting_reviewers',default=>'under_review'}]);
+        $author=$this->user('author'); $eic=$this->user('eic'); $reviewer=$this->user('reviewer'); $le=$this->user('language_editor');
+        $paper=Manuscript::factory()->create(['user_id'=>$author->id,'language_editor_id'=>$le->id,'status'=>match($route) {'author/manuscripts/{manuscript}/draft'=>'draft','author/manuscripts/{manuscript}/revise'=>'minor_revisions','eic/manuscripts/{manuscript}/desk-decision'=>'submitted','eic/manuscripts/{manuscript}/assign-reviewer'=>'awaiting_reviewers','eic/copyediting/{manuscript}/assign'=>'accepted','eic/copyediting/{manuscript}/checklist','copyeditor/manuscripts/{manuscript}/upload','copyeditor/manuscripts/{manuscript}/language-done'=>'copyediting','eic/copyediting/{manuscript}/publish'=>'ready_for_publication',default=>'under_review'}]);
         $assignment=ReviewAssignment::factory()->create(['submission_id'=>$paper->id,'reviewer_id'=>$reviewer->id]);
         $payload=[]; $actor=null; $role=null;
         switch ($route) {
@@ -40,6 +40,13 @@ class RouteAuditTest extends TestCase
             case 'eic/manuscripts/{manuscript}/assign-reviewer': $actor=$eic; $role='eic'; $new=$this->user('reviewer'); $payload=['reviewer_id'=>$new->id]; break;
             case 'eic/manuscripts/{manuscript}/decide': $actor=$eic; $role='eic'; $payload=['decision'=>'accept']; break;
             case 'eic/manuscripts/{manuscript}/comments': $actor=$eic; $role='eic'; $payload=['body'=>'Note','visibility'=>'everyone']; break;
+            case 'eic/copyediting/{manuscript}/assign': $actor=$eic; $role='eic'; $payload=['language_editor_id'=>$le->id]; break;
+            case 'eic/copyediting/{manuscript}/checklist': $actor=$eic; $role='eic'; $payload=['item'=>'technical_formatting','done'=>true]; break;
+            case 'eic/copyediting/{manuscript}/publish': $actor=$eic; $role='eic'; $payload=['issue_id'=>\App\Models\Issue::factory()->create()->id,'pages'=>'1-2','published_at'=>'2020-01-01','final_pdf'=>$this->pdf()]; break;
+            case 'eic/volumes': $actor=$eic; $role='eic'; $payload=['number'=>5,'year'=>2025]; break;
+            case 'eic/issues': $actor=$eic; $role='eic'; $payload=['volume_id'=>\App\Models\Volume::factory()->create()->id,'number'=>3,'year'=>2025]; break;
+            case 'copyeditor/manuscripts/{manuscript}/upload': $actor=$le; $role='language_editor'; $payload=['file'=>$this->pdf()]; break;
+            case 'copyeditor/manuscripts/{manuscript}/language-done': $actor=$le; $role='language_editor'; break;
             case 'forgot-password': $payload=['email'=>$author->email]; break;
             case 'reset-password': $payload=['email'=>$author->email,'token'=>Password::createToken($author),'password'=>'newpassword123','password_confirmation'=>'newpassword123']; break;
         }
