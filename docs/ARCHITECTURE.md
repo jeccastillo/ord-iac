@@ -94,3 +94,35 @@ Reviewer/Review additionally receives `comments[{id,body,visibility,created_at,u
 - `POST /eic/manuscripts/{id}/decide` accepts optional `revision_deadline` (future date, minor/major revisions only), stored as `revision_due_at` on the decision.
 
 - `Reviewer/Dashboard.metrics.average_turnaround_days` is the mean elapsed days from acceptance (or assignment creation when acceptance is absent) to completion for that reviewer, rounded to one decimal, or null when no completed assignments have valid dates. EIC reviewer suggestions use the same calculation.
+
+
+## Phase 3 props (pending Architect approval)
+
+All routes require `auth` + `verified`; role is the session `active_role`; checks go through policies. Status moves only through `StatusTransition`; every change writes `activity_logs` and `status_history`. Pages `Eic/CopyeditingQueue`, `Eic/Publish`, `Copyeditor/Queue`, `Copyeditor/Manuscript` are built in 03-04.
+
+Schema: `manuscripts.language_editor_id` (nullable FK users), `manuscripts.publication_checklist` (json: `{item:{done_by,done_at}}`). `pages`, `published_at`, `issue_id` already existed.
+Checklist keys: `language_editing` (assigned language editor only), `technical_formatting`, `layout_compliance` (EIC only). When all three are done, copyediting -> ready_for_publication automatically. Publishing is irreversible: no route leaves `published`.
+
+| Method + URI | Role | Request fields | Result |
+|---|---|---|---|
+| GET `/eic/copyediting` | eic | none | `Eic/CopyeditingQueue` |
+| GET `/eic/copyediting/{manuscript}` | eic | none | `Eic/Publish` (404 unless accepted, copyediting, ready_for_publication, published) |
+| POST `/eic/copyediting/{manuscript}/assign` | eic | `language_editor_id` (user holding role language_editor; manuscript must be accepted) | accepted -> copyediting, sets `language_editor_id` |
+| POST `/eic/copyediting/{manuscript}/checklist` | eic | `item` (technical_formatting\|layout_compliance), `done` (bool) | updates item; may move to ready_for_publication; 422 unless copyediting |
+| POST `/eic/volumes` | eic | `number` (int, unique), `year` | creates volume |
+| POST `/eic/issues` | eic | `volume_id`, `number` (unique per volume), `year` | creates issue |
+| POST `/eic/copyediting/{manuscript}/publish` | eic | `issue_id` (exists), `pages` (string, max 50), `published_at` (Y-m-d), `final_pdf` (pdf, content-verified, max 20 MB, stored as kind `published_pdf`) | ready_for_publication -> published; sets `issue_id`, `pages`, `published_at`; 422 if not ready. A future `published_at` keeps it hidden publicly |
+| GET `/copyeditor` | language_editor | none | `Copyeditor/Queue`, assigned manuscripts only |
+| GET `/copyeditor/manuscripts/{manuscript}` | language_editor | none | `Copyeditor/Manuscript`; 403 unless assigned |
+| POST `/copyeditor/manuscripts/{manuscript}/upload` | language_editor (assigned) | `file` (pdf\|docx, max 10 MB) | new `copyedited` version; 422 unless copyediting |
+| POST `/copyeditor/manuscripts/{manuscript}/language-done` | language_editor (assigned) | none | sets `language_editing` |
+
+Props:
+- `Eic/CopyeditingQueue`: `items[{id,title,status,reference,accepted_at,language_editor_name|null}]`, `editors[{id,name}]`.
+- `Eic/Publish`: `manuscript{id,title,status,reference,stage,files[{id,kind,name,version,uploader,created_at,url}],checklist[{key,label,done,done_by,done_at}],language_editor{id,name}|null,pages,authors[name],reviewers_count}`, `issues[{id,label}]`, `canPublish`, `notice`.
+- `Copyeditor/Queue`: `items[{id,title,status,reference,accepted_at}]`, `metrics{assigned,in_copyediting,ready}`.
+- `Copyeditor/Manuscript`: `manuscript{id,title,status,reference}`, `files[...]` (kinds identified, response_matrix, revision, copyedited only), `checklist[...]`.
+
+File access: the assigned language editor may view kinds `identified`, `response_matrix`, `revision`, `copyedited`; reviewer and author rules are unchanged.
+Notices: on publish, the submitting author, co-authors with accounts and reviewers with a completed review each get one `Published` notification (database + mail). Payload is `{title:"Article published",status,manuscript_id,message,url}` with a fixed neutral message and the public article link; no names, titles or comments.
+`/dashboard` sends `language_editor` to `/copyeditor`.
