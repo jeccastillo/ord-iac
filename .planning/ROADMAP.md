@@ -50,10 +50,10 @@ Plans:
 1. Language editor can copyedit and return a manuscript
 2. EIC can publish into a volume/issue and notices go out
 3. Published articles and the Book of Abstracts appear publicly
-**Plans:** 5 plans
+**Plans:** 1/5 plans executed
 
 Plans:
-- [ ] 03-01-PLAN.md — Copyediting and publication backend, Architect checkpoint (Developer, wave 1)
+- [x] 03-01-PLAN.md — Copyediting and publication backend, Architect checkpoint (Developer, wave 1)
 - [ ] 03-02-PLAN.md — Staff CMS admin, Book of Abstracts backend, Architect checkpoint (Developer, wave 2)
 - [ ] 03-03-PLAN.md — Security tests for copyediting, publication and CMS (Security and QA, wave 2)
 - [ ] 03-04-PLAN.md — Screens: 3.5 publish, copyeditor pages, content admin, Book of Abstracts (UI/UX, wave 3)
