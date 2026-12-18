@@ -126,3 +126,23 @@ Props:
 File access: the assigned language editor may view kinds `identified`, `response_matrix`, `revision`, `copyedited`; reviewer and author rules are unchanged.
 Notices: on publish, the submitting author, co-authors with accounts and reviewers with a completed review each get one `Published` notification (database + mail). Payload is `{title:"Article published",status,manuscript_id,message,url}` with a fixed neutral message and the public article link; no names, titles or comments.
 `/dashboard` sends `language_editor` to `/copyeditor`.
+
+## Phase 3 props: CMS and Book of Abstracts, plan 03-02 (pending Architect approval)
+
+Active role `research_admin` only (policy `User::viewAny`); every other role gets 403. All HTML bodies pass `HtmlSanitizer` on save, and pages are sanitized again on public output. Writes validate through `CmsContentRequest` and write `activity_logs` with ids only (never request bodies). Activities are `cms_pages` rows whose slug starts with `activity-` (as Home already reads them); regular pages cannot use that prefix. The nine seeded nav slugs cannot be deleted or renamed.
+
+| Route | Notes |
+|---|---|
+| GET `/admin/content` | overview |
+| GET `/admin/pages/{page?}`, POST `/admin/pages`, PUT/DELETE `/admin/pages/{page}` | `title`, `slug` (`a-z0-9-`, unique), `body` |
+| GET `/admin/news/{news?}`, POST `/admin/news`, PUT/DELETE `/admin/news/{news}` | `title`, `excerpt` (plain text, max 500), `body`, `published_at` nullable |
+| GET `/admin/activities/{page?}`, POST `/admin/activities`, PUT/DELETE `/admin/activities/{page}` | `title`, `body`; slug generated |
+| POST `/admin/volumes` | `number` (unique), `year` |
+| POST `/admin/issues`, PUT `/admin/issues/{issue}` | `volume_id` (create only), `number` (unique per volume), `year` |
+| GET `/book-of-abstracts` (public) | route name `book-of-abstracts`; the CMS page `/pages/book-of-abstracts` stays as intro text, link both |
+
+Props:
+- `Admin/Content`: `pages[{id,title,slug,updated_at}]`, `news[{id,title,published_at}]`, `activities[{id,title,updated_at}]`, `issues[{id,label,year,articles_count}]`, `volumes[{id,number,year}]`.
+- `Admin/PageEdit`: `page{id,title,slug,body,slug_locked}|null`. `Admin/ActivityEdit`: `activity{id,title,body}|null`. `Admin/NewsEdit`: `news{id,title,excerpt,body,published_at}|null`. `null` means the create form.
+- `Public/BookOfAbstracts`: `issues[{id,volume,number,year,articles[{id,title,authors[{name,affiliation}],abstract,keywords}]}]`, newest issue first; only `status=published` with `published_at <= now` (same `Manuscript::publiclyPublished` scope as the archive).
+Saves redirect to `admin.content` (volumes and issues use `back()`). Pages for these props are built in 03-04.
