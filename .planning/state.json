@@ -1,0 +1,38 @@
+{
+  "contract": "1.0.0",
+  "flavor": "core",
+  "milestone": null,
+  "phases": [
+    {
+      "number": "1",
+      "name": "Foundation, public site and article review",
+      "status": "complete"
+    },
+    {
+      "number": "3",
+      "name": "Publication",
+      "status": "in_progress"
+    },
+    {
+      "number": "4",
+      "name": "Project track",
+      "status": "pending"
+    },
+    {
+      "number": "5",
+      "name": "Post-award",
+      "status": "pending"
+    },
+    {
+      "number": "6",
+      "name": "Metrics and notifications",
+      "status": "pending"
+    }
+  ],
+  "next": {
+    "command": "/gsd-debug",
+    "label": "Debug the blocker",
+    "reason": "Blocked · 1 blocker(s) — resolve before continuing"
+  },
+  "updated_at": "2026-12-18T23:22:20.382Z"
+}
