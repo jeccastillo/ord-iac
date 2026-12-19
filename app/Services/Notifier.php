@@ -11,7 +11,10 @@ class Notifier {
     public function published(Manuscript $manuscript): void {
         $authors = \App\Models\User::whereIn('email', $manuscript->authors()->whereNotNull('email')->pluck('email'))->get()->push($manuscript->user);
         $reviewers = $manuscript->assignments()->whereNotNull('completed_at')->with('reviewer')->get()->pluck('reviewer');
-        foreach ($authors->merge($reviewers)->filter()->unique('id') as $recipient) $recipient->notify(new \App\Notifications\Published($manuscript->id));
+        foreach ($authors->merge($reviewers)->filter()->unique('id') as $recipient) {
+            // One failed recipient must not drop the notice for the rest.
+            try { $recipient->notify(new \App\Notifications\Published($manuscript->id)); } catch (\Throwable $e) { report($e); }
+        }
     }
 }
 

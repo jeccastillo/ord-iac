@@ -25,7 +25,8 @@ class StatusTransition {
             $locked->status = $target; $locked->save();
             $locked->statusHistory()->create(['user_id'=>$actor->id,'from_status'=>$from,'to_status'=>$target->value]);
             ActivityLog::create(['submission_type'=>'manuscript','submission_id'=>$locked->id,'user_id'=>$actor->id,'action'=>'status_changed','properties'=>['from'=>$from,'to'=>$target->value]]);
-            DB::afterCommit(function () use ($locked) {
+            // Publishing sends its own neutral Published notice; skip the generic one to avoid a duplicate.
+            if ($target !== Status::Published) DB::afterCommit(function () use ($locked) {
                 try { $this->notifier->statusChanged($locked); } catch (\Throwable $exception) { report($exception); }
             });
             $manuscript->setRawAttributes($locked->getAttributes(), true);

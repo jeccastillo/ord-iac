@@ -76,6 +76,7 @@ class CopyeditingFlowTest extends TestCase {
         $m->refresh(); $this->assertSame('published',$m->status->value); $this->assertSame($issue->id,$m->issue_id); $this->assertSame('1-9',$m->pages); $this->assertNotNull($m->published_at);
         $this->assertTrue($m->files()->where('kind','published_pdf')->where('mime_type','application/pdf')->exists());
         Notification::assertSentTo($reviewer,Published::class); Notification::assertSentTo($m->user,Published::class);
+        Notification::assertNotSentTo($m->user,\App\Notifications\StatusChanged::class); // no duplicate notice on publish
         $this->post($url,$base)->assertStatus(422); $this->post("/eic/copyediting/{$m->id}/assign",['language_editor_id'=>$this->makeUser('language_editor')->id])->assertSessionHasErrors('language_editor_id');
         $this->assertSame('published',$m->fresh()->status->value);
     }
