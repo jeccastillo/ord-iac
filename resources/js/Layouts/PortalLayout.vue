@@ -15,12 +15,15 @@ const label = (r) => roleLabels[r] ?? r;
 const notif = { label: 'Notifications', href: '/notifications', icon: 'bell' };
 const navByRole = {
     author: [{ label: 'Dashboard', href: '/author', icon: 'home' }, { label: 'New submission', href: '/author/manuscripts/create', icon: 'plus' }],
-    eic: [{ label: 'Desk review queue', href: '/eic', icon: 'inbox' }],
+    eic: [{ label: 'Desk review queue', href: '/eic', icon: 'inbox' }, { label: 'Copyediting', href: '/eic/copyediting', icon: 'file' }],
+    language_editor: [{ label: 'Copyediting', href: '/copyeditor', icon: 'file' }],
     reviewer: [{ label: 'Dashboard', href: '/reviewer', icon: 'home' }],
-    research_admin: [{ label: 'Users', href: '/admin/users', icon: 'users' }, { label: 'Activity log', href: '/admin/activity', icon: 'activity' }],
+    research_admin: [{ label: 'Content', href: '/admin/content', icon: 'file' }, { label: 'Users', href: '/admin/users', icon: 'users' }, { label: 'Activity log', href: '/admin/activity', icon: 'activity' }],
 };
 const nav = computed(() => [...(navByRole[role.value] ?? [{ label: 'Dashboard', href: '/dashboard', icon: 'home' }]), notif]);
-const isActive = (h) => path.value === h || (h !== '/author' && path.value.startsWith(h + '/'));
+const matches = (h) => path.value === h || (h !== '/author' && path.value.startsWith(h + '/'));
+// Only the most specific matching link is current (e.g. /eic/copyediting, not /eic).
+const isActive = (h) => matches(h) && !nav.value.some((n) => n.href.length > h.length && matches(n.href));
 const initials = computed(() => (auth.value.user?.name ?? '?').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase());
 const switchRole = (e) => router.post('/role/switch', { role: e.target.value });
 </script>

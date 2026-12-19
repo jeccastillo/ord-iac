@@ -10,6 +10,7 @@ const nav = [
     { label: 'About Us', href: '/pages/about-us' },
     { label: 'Research Activities', href: '/pages/research-activities' },
     { label: 'Research & Publications', href: '/archive' },
+    { label: 'Book of Abstracts', href: '/book-of-abstracts' },
     { label: 'Article Submission', href: '/pages/article-submission' },
     { label: 'Project Submission', href: '/pages/project-submission' },
 ];
