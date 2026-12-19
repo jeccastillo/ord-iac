@@ -1,0 +1,12 @@
+{
+ "run": "r1",
+ "id": "F-04",
+ "role": "eic",
+ "url": "/eic/copyediting/23",
+ "mockup": "-",
+ "expected": "technical + layout ticks; status ready_for_publication only on the last tick",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-04.png"
+}

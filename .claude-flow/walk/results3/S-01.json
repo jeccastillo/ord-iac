@@ -1,0 +1,12 @@
+{
+ "run": "r1",
+ "id": "S-01",
+ "role": "eic",
+ "url": "/eic/copyediting",
+ "mockup": "3.4 queue",
+ "expected": "accepted/copyediting/ready rows; per-row editor select and Assign",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/S-01.png"
+}

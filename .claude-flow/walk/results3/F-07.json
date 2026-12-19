@@ -1,0 +1,12 @@
+{
+ "run": "r1",
+ "id": "F-07",
+ "role": "eic",
+ "url": "/eic/copyediting/23",
+ "mockup": "-",
+ "expected": "publish -> status published; visible on archive, article page, Book of Abstracts; PDF link downloads %PDF",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-07.png"
+}

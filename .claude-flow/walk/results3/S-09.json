@@ -1,0 +1,12 @@
+{
+ "run": "r1",
+ "id": "S-09",
+ "role": "guest",
+ "url": "/articles/23",
+ "mockup": "article page",
+ "expected": "title, authors, abstract, PDF link, issue, no reviewer identity",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/S-09.png"
+}

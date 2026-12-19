@@ -1,0 +1,12 @@
+{
+ "run": "r1",
+ "id": "F-01",
+ "role": "eic",
+ "url": "/eic/copyediting",
+ "mockup": "-",
+ "expected": "assign editor to accepted ms 23 -> status copyediting; editor sees it in /copyeditor",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-01.png"
+}

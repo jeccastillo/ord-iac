@@ -1,0 +1,12 @@
+{
+ "run": "r1",
+ "id": "S-08",
+ "role": "guest",
+ "url": "/archive",
+ "mockup": "archive",
+ "expected": "new article listed with issue; 390px no overflow",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/S-08.png"
+}

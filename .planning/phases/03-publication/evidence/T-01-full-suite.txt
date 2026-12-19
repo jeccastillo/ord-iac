@@ -1,0 +1,9 @@
+# full suite 2026-12-19T00:18:47Z: php vendor/bin/phpunit
+Runtime:       PHP 8.2.12
+Configuration: C:\xampp8\htdocs\ord-portal\.claude\worktrees\agent-ae5171f0b28f745c0\phpunit.xml
+...............................................................  63 / 158 ( 39%)
+............................................................... 126 / 158 ( 79%)
+...............S................                                158 / 158 (100%)
+Time: 00:10.851, Memory: 72.00 MB
+OK, but some tests were skipped!
+Tests: 158, Assertions: 4667, Skipped: 1.

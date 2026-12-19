@@ -1,0 +1,12 @@
+{
+ "run": "r1",
+ "id": "F-02",
+ "role": "language_editor",
+ "url": "/copyeditor/manuscripts/23",
+ "mockup": "-",
+ "expected": "upload docx then pdf -> v1, v2 both listed and downloadable; language editing marked done",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-02.png"
+}

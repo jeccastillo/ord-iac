@@ -1,0 +1,12 @@
+{
+ "run": "r1",
+ "id": "F-12",
+ "role": "guest",
+ "url": "/archive /book-of-abstracts /articles/24 /articles/26",
+ "mockup": "-",
+ "expected": "copyediting ms 24 and future-dated ms 26 absent everywhere public, incl. related",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-12.png"
+}

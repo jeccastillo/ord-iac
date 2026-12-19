@@ -1,0 +1,12 @@
+{
+ "run": "r1",
+ "id": "F-03",
+ "role": "language_editor",
+ "url": "/copyeditor/manuscripts/13 and /8",
+ "mockup": "-",
+ "expected": "other editor manuscript (13) and unassigned manuscript (8) both 403",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-03.png"
+}

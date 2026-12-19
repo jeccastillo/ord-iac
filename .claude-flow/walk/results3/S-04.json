@@ -1,0 +1,12 @@
+{
+ "run": "r1",
+ "id": "S-04",
+ "role": "language_editor",
+ "url": "/copyeditor/manuscripts/24",
+ "mockup": "3.x language editor manuscript",
+ "expected": "files incl. earlier copyedited version, upload field, mark-done control",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/S-04.png"
+}

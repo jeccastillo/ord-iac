@@ -1,0 +1,12 @@
+{
+ "run": "r1",
+ "id": "S-05",
+ "role": "research_admin",
+ "url": "/admin/content",
+ "mockup": "3.x content hub",
+ "expected": "tabs pages/news/activities/issues with New buttons",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/S-05.png"
+}

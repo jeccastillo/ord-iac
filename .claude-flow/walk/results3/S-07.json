@@ -1,0 +1,12 @@
+{
+ "run": "r1",
+ "id": "S-07",
+ "role": "guest",
+ "url": "/book-of-abstracts",
+ "mockup": "3.x Book of Abstracts",
+ "expected": "issues newest first, new article under Vol. 9 No. 1; 390px no overflow",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/S-07.png"
+}

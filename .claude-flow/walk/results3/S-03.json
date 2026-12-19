@@ -1,0 +1,12 @@
+{
+ "run": "r1",
+ "id": "S-03",
+ "role": "language_editor",
+ "url": "/copyeditor",
+ "mockup": "3.x language editor queue",
+ "expected": "only my copyediting manuscripts; no unassigned or other editors",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/S-03.png"
+}
