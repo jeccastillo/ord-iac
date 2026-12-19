@@ -1,0 +1,6 @@
+## Notes
+- Row F-08 and S-10 failed on the first run because my own assertions expected the thank-you message text and a /articles/ link in the in-app list; the app was correct per the plan wording. Assertions were corrected to the plan text and only those two rows were re-run on the same data (DB showed exactly one neutral notification each from the first publish).
+- Observation (not a failure): the in-app notification list shows "Article published / Status changed to published." (the thank-you sentence is in the mail and notification data only); the author link opens the author workspace page, the reviewer link their assignment page, not the public article.
+- Observation: seeded issues show as "Vol. 2024, Issue 1" because the dev seeder uses the year as the volume number; not a Phase 3 defect.
+- Negative-check rows (F-03, F-11, F-12) deliberately trigger 403/404 requests; those browser "Failed to load resource" lines are expected and allowed for those rows only. The raw console files are kept unfiltered.
+- T-01: run with `php vendor/bin/phpunit tests/Feature/Security` (87 tests, 1 skipped: live-Apache probe needs WEBROOT_PROBE_BASE). `artisan test` shows warnings only because this worktree has no dotenv file.

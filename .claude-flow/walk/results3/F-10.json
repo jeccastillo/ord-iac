@@ -1,0 +1,12 @@
+{
+ "run": "r1",
+ "id": "F-10",
+ "role": "research_admin",
+ "url": "/admin/pages",
+ "mockup": "-",
+ "expected": "script tag and onerror handler stored by staff are not rendered on the public page",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-10.png"
+}

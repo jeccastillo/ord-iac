@@ -1,0 +1,12 @@
+{
+ "run": "r1",
+ "id": "S-10",
+ "role": "author",
+ "url": "/notifications",
+ "mockup": "notifications",
+ "expected": "Article published row (neutral) with a working link / FOUND: link=/author/manuscripts/23 body=Status changed to published.",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/S-10.png"
+}

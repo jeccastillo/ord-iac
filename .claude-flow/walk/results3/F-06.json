@@ -1,0 +1,12 @@
+{
+ "run": "r1",
+ "id": "F-06",
+ "role": "eic",
+ "url": "/eic/copyediting/23",
+ "mockup": "-",
+ "expected": "inline new volume then new issue; the issue appears in the Issue select",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-06.png"
+}

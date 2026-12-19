@@ -1,0 +1,9 @@
+# T-01 real run 2026-12-19T00:18:40Z: php vendor/bin/phpunit tests/Feature/Security (artisan test wrapper warns only because this worktree has no dotenv file)
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+Runtime:       PHP 8.2.12
+Configuration: C:\xampp8\htdocs\ord-portal\.claude\worktrees\agent-ae5171f0b28f745c0\phpunit.xml
+................................................................. 65 / 87 ( 74%)
+.....................S                                            87 / 87 (100%)
+Time: 00:06.250, Memory: 64.00 MB
+OK, but some tests were skipped!
+Tests: 87, Assertions: 3416, Skipped: 1.

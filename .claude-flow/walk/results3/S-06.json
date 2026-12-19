@@ -1,0 +1,12 @@
+{
+ "run": "r1",
+ "id": "S-06",
+ "role": "research_admin",
+ "url": "/admin/news",
+ "mockup": "3.x news editor",
+ "expected": "title/body fields, Save, no Delete on a new record",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/S-06.png"
+}

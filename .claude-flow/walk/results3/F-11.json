@@ -1,0 +1,12 @@
+{
+ "run": "r1",
+ "id": "F-11",
+ "role": "author + eic",
+ "url": "/admin/content",
+ "mockup": "-",
+ "expected": "403 for both",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-11.png"
+}

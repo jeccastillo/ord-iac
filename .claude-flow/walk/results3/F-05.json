@@ -1,0 +1,12 @@
+{
+ "run": "r1",
+ "id": "F-05",
+ "role": "eic",
+ "url": "/eic/copyediting/23",
+ "mockup": "-",
+ "expected": "Publish blocked with visible reason until issue/pages/date/PDF set; server rejects a renamed non-PDF / FOUND: submit disabled client-side after non-PDF pick: false",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-05.png"
+}

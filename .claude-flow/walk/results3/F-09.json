@@ -1,0 +1,12 @@
+{
+ "run": "r1",
+ "id": "F-09",
+ "role": "research_admin",
+ "url": "/admin/news",
+ "mockup": "-",
+ "expected": "create news item; it appears on Home",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-09.png"
+}

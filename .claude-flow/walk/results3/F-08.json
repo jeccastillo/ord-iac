@@ -1,0 +1,12 @@
+{
+ "run": "r1",
+ "id": "F-08",
+ "role": "author + reviewer",
+ "url": "/notifications",
+ "mockup": "-",
+ "expected": "each gets exactly one neutral Article published notification (DB + in-app list); no names or comment text / FOUND: author: list=\"[[\"Article published\",\"Status changed to published.\",\"/author/manuscripts/23\"]]\"; reviewer: list=\"[[\"Article published\",\"Status changed to published.\",\"/reviewer/assignments/1\"]]\"",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/F-08.png"
+}

@@ -1,0 +1,12 @@
+{
+ "run": "r1",
+ "id": "S-02",
+ "role": "eic",
+ "url": "/eic/copyediting/23",
+ "mockup": "image14 (3.5 publish screen)",
+ "expected": "files, validation checklist all done, publication form, new-issue card, Publish disabled with reason until complete",
+ "result": "passed",
+ "console": "none",
+ "owner": "-",
+ "screenshot": "screens/S-02.png"
+}
