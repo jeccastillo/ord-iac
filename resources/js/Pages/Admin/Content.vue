@@ -18,7 +18,7 @@ const iss = useForm({ volume_id: '', number: '', year: '' });
 const addVolume = () => vol.post('/admin/volumes', { preserveScroll: true, onSuccess: () => vol.reset() });
 const addIssue = () => iss.post('/admin/issues', { preserveScroll: true, onSuccess: () => iss.reset() });
 const editing = reactive({});
-const startEdit = (i) => { editing[i.id] = useForm({ number: i.label.match(/No\.\s*(\d+)/)?.[1] ?? '', year: i.year }); };
+const startEdit = (i) => { editing[i.id] = useForm({ number: i.number, year: i.year }); };
 const saveIssue = (i) => editing[i.id].put(`/admin/issues/${i.id}`, { preserveScroll: true, onSuccess: () => delete editing[i.id] });
 </script>
 

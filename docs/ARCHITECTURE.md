@@ -119,7 +119,7 @@ Checklist keys: `language_editing` (assigned language editor only), `technical_f
 
 Props:
 - `Eic/CopyeditingQueue`: `items[{id,title,status,reference,accepted_at,language_editor_name|null}]`, `editors[{id,name}]`.
-- `Eic/Publish`: `manuscript{id,title,status,reference,stage,files[{id,kind,name,version,uploader,created_at,url}],checklist[{key,label,done,done_by,done_at}],language_editor{id,name}|null,pages,authors[name],reviewers_count}`, `issues[{id,label}]`, `canPublish`, `notice`.
+- `Eic/Publish`: `manuscript{id,title,status,reference,stage,files[{id,kind,name,version,uploader,created_at,url}],checklist[{key,label,done,done_by,done_at}],language_editor{id,name}|null,pages,authors[name],reviewers_count}`, `issues[{id,label}]`, `volumes[{id,number,year}]`, `canPublish`, `notice`.
 - `Copyeditor/Queue`: `items[{id,title,status,reference,accepted_at}]`, `metrics{assigned,in_copyediting,ready}`.
 - `Copyeditor/Manuscript`: `manuscript{id,title,status,reference}`, `files[...]` (kinds identified, response_matrix, revision, copyedited only), `checklist[...]`.
 
@@ -142,7 +142,7 @@ Active role `research_admin` only (policy `User::viewAny`); every other role get
 | GET `/book-of-abstracts` (public) | route name `book-of-abstracts`; the CMS page `/pages/book-of-abstracts` stays as intro text, link both |
 
 Props:
-- `Admin/Content`: `pages[{id,title,slug,updated_at}]`, `news[{id,title,published_at}]`, `activities[{id,title,updated_at}]`, `issues[{id,label,year,articles_count}]`, `volumes[{id,number,year}]`.
+- `Admin/Content`: `pages[{id,title,slug,updated_at}]`, `news[{id,title,published_at}]`, `activities[{id,title,updated_at}]`, `issues[{id,label,number,year,articles_count}]`, `volumes[{id,number,year}]`.
 - `Admin/PageEdit`: `page{id,title,slug,body,slug_locked}|null`. `Admin/ActivityEdit`: `activity{id,title,body}|null`. `Admin/NewsEdit`: `news{id,title,excerpt,body,published_at}|null`. `null` means the create form.
 - `Public/BookOfAbstracts`: `issues[{id,volume,number,year,articles[{id,title,authors[{name,affiliation}],abstract,keywords}]}]`, newest issue first; only `status=published` with `published_at <= now` (same `Manuscript::publiclyPublished` scope as the archive).
 Saves redirect to `admin.content` (volumes and issues use `back()`). Pages for these props are built in 03-04.

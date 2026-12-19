@@ -22,7 +22,7 @@ class CmsAdminController extends Controller {
             'news'=>News::latest('published_at')->latest('id')->get(['id','title','published_at']),
             'volumes'=>Volume::orderByDesc('number')->get(['id','number','year']),
             'issues'=>Issue::with('volume')->withCount('manuscripts')->get()->sortByDesc(fn ($i)=>[$i->year,$i->volume->number,$i->number])->values()
-                ->map(fn ($i)=>['id'=>$i->id,'label'=>'Vol. '.$i->volume->number.' No. '.$i->number,'year'=>$i->year,'articles_count'=>$i->manuscripts_count]),
+                ->map(fn ($i)=>['id'=>$i->id,'label'=>'Vol. '.$i->volume->number.' No. '.$i->number,'number'=>$i->number,'year'=>$i->year,'articles_count'=>$i->manuscripts_count]),
         ]);
     }
     public function pageEdit(CmsContentRequest $request, ?CmsPage $page = null) {

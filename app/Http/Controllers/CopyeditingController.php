@@ -44,7 +44,7 @@ class CopyeditingController extends Controller {
         $ready = $manuscript->status === Status::ReadyForPublication;
         return Inertia::render('Eic/Publish', ['manuscript'=>['id'=>$manuscript->id,'title'=>$manuscript->title,'status'=>$manuscript->status->value,'reference'=>$this->ref($manuscript),'stage'=>$manuscript->status->value,'files'=>$this->files($manuscript),'checklist'=>$checklist,
             'language_editor'=>$manuscript->languageEditor?->only(['id','name']),'pages'=>$manuscript->pages,'authors'=>$manuscript->authors->pluck('name')->values(),'reviewers_count'=>$manuscript->assignments()->whereNotNull('completed_at')->count()],
-            'issues'=>$issues,'canPublish'=>$ready && collect($checklist)->every('done'),'notice'=>$ready ? null : ($manuscript->status === Status::Published ? 'This article is published.' : 'Publishing opens once all validation items are done.')]);
+            'issues'=>$issues,'volumes'=>\App\Models\Volume::orderByDesc('number')->get(['id','number','year']),'canPublish'=>$ready && collect($checklist)->every('done'),'notice'=>$ready ? null : ($manuscript->status === Status::Published ? 'This article is published.' : 'Publishing opens once all validation items are done.')]);
     }
     public function assign(CopyeditEicRequest $request, Manuscript $manuscript, StatusTransition $transition) {
         $editor = User::findOrFail($request->validated('language_editor_id'));

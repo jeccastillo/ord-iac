@@ -10,7 +10,7 @@ import { fmtDate, authorsText } from '../../utils/format';
 
 defineOptions({ layout: PortalLayout });
 // Props per docs/ARCHITECTURE.md "Phase 3 props": manuscript{id,title,status,reference,stage,files[{id,kind,name,version,uploader,created_at,url}],checklist[{key,label,done,done_by,done_at}],language_editor,pages,authors[],reviewers_count}, issues[{id,label}], canPublish, notice
-const props = defineProps({ manuscript: { type: Object, required: true }, issues: { type: Array, default: () => [] }, canPublish: { type: Boolean, default: false }, notice: { type: String, default: null } });
+const props = defineProps({ manuscript: { type: Object, required: true }, issues: { type: Array, default: () => [] }, volumes: { type: Array, default: () => [] }, canPublish: { type: Boolean, default: false }, notice: { type: String, default: null } });
 // Computed so each Inertia visit (POST then redirect back) refreshes the page instead of keeping the first props.
 const m = computed(() => props.manuscript);
 const base = computed(() => `/eic/copyediting/${m.value.id}`);
@@ -88,7 +88,7 @@ const addIssue = () => issForm.post('/eic/issues', { preserveScroll: true, onSuc
                         <button class="btn" :disabled="volForm.processing">Add volume</button>
                     </form>
                     <form class="mt-5 space-y-3 border-t border-line pt-4" @submit.prevent="addIssue"><p class="text-sm font-semibold">New issue</p>
-                        <div class="grid grid-cols-3 gap-3"><div><label for="iss-volume" class="label">Volume ID</label><input id="iss-volume" v-model="issForm.volume_id" type="number" min="1" class="field" required /><p v-if="issForm.errors.volume_id" class="err" role="alert">{{ issForm.errors.volume_id }}</p></div><div><label for="iss-number" class="label">Number</label><input id="iss-number" v-model="issForm.number" type="number" min="1" class="field" required /><p v-if="issForm.errors.number" class="err" role="alert">{{ issForm.errors.number }}</p></div><div><label for="iss-year" class="label">Year</label><input id="iss-year" v-model="issForm.year" type="number" class="field" required /><p v-if="issForm.errors.year" class="err" role="alert">{{ issForm.errors.year }}</p></div></div>
+                        <div class="grid grid-cols-3 gap-3"><div><label for="iss-volume" class="label">Volume</label><select id="iss-volume" v-model="issForm.volume_id" class="field" required><option value="" disabled>Choose a volume</option><option v-for="v in volumes" :key="v.id" :value="v.id">Vol. {{ v.number }} ({{ v.year }})</option></select><p v-if="issForm.errors.volume_id" class="err" role="alert">{{ issForm.errors.volume_id }}</p></div><div><label for="iss-number" class="label">Number</label><input id="iss-number" v-model="issForm.number" type="number" min="1" class="field" required /><p v-if="issForm.errors.number" class="err" role="alert">{{ issForm.errors.number }}</p></div><div><label for="iss-year" class="label">Year</label><input id="iss-year" v-model="issForm.year" type="number" class="field" required /><p v-if="issForm.errors.year" class="err" role="alert">{{ issForm.errors.year }}</p></div></div>
                         <button class="btn" :disabled="issForm.processing">Add issue</button>
                     </form>
                 </details>
